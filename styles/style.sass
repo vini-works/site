@@ -1,0 +1,54 @@
+*
+  padding: 0
+  margin: 0
+  vertical-align: baseline
+  list-style: none
+  border: 0
+
+@import './helpers/_variablesLight'
+@import './helpers/_reset'
+
+@import './bases/_navbar'
+@import './bases/_header'
+@import './bases/_text'
+@import './bases/_grids'
+@import './bases/_video'
+@import './bases/_loader'
+@import './bases/_carousel'
+
+body
+  background-color: $primary-color
+  color: invert($primary-color)
+  font-family: 'basier_square_monoregular'
+  overflow-y: scroll
+  min-height: 100vh
+  scrollbar-gutter: stable
+
+@font-face
+  font-family: 'basier_square_monoregular'
+  src: url('fonts/basiersquaremono-regular-webfont-webfont.woff2') format('woff2'), url('fonts/basiersquaremono-regular-webfont-webfont.woff') format('woff')
+  font-weight: normal
+  font-style: normal
+
+@font-face
+  font-family: 'abc-diatype'
+  src: url('fonts/ABC Diatype Medium.woff2') format('woff2'), url('fonts/ABC Diatype Medium.woff') format('woff')
+  font-weight: 500
+  font-style: normal
+
+
+img, video
+  border-radius: 8px
+  
+::-webkit-scrollbar
+  display: none
+  -ms-overflow-style: none // IE and Edge
+  scrollbar-width: none // Firefox
+
+::-moz-selection // Code for Firefox
+  color: $primary-color
+  background: $selection
+
+::selection, .highlight
+  color: $primary-color
+  background: $selection

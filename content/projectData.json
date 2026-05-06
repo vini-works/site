@@ -1,0 +1,336 @@
+[
+    {
+        "year": "year",
+        "project": "project",
+        "type": "type",
+        "client": "studio/agency"
+    },
+    {
+        "year": "2026",
+        "project": "Ruler",
+        "type": "Digital Design System, Research, Service Design, Visual Design, Web Application",
+        "client": "Ruler"
+    },
+    {
+        "year": "2026",
+        "project": "Coeh",
+        "type": "Product Concept, Visual Design, Website",
+        "client": "Sometimes V+V Work"
+    },
+    {
+        "year": "2026",
+        "project": "Steal The Look",
+        "type": "Product Concept, Visual Design, Website",
+        "client": "Sometimes V+V Work"
+    },
+    {
+        "year": "2025",
+        "project": "OnlyPay",
+        "type": "App, Digital Design System, Visual Design, Website, Web Application",
+        "client": "Sometimes V+V Work"
+    },
+    {
+        "year": "2025",
+        "project": "Digital Learning Cost Calculator",
+        "type": "Product Design, Visual Design, Web Application",
+        "client": "Inter-American Development Bank",
+        "images": [
+            "/images/dlcc/dlcc-cover.avif",
+            "/images/dlcc/vid.mp4"
+        ],
+        "info": {
+            "Project Information": {
+                "block": "A simple-to-use yet reliable web application where policymakers can generate credible reports with initial cost estimates, powered by their country's pre-filled or manually inputted data and grounded in rigorously researched quality parameters. \n \n",
+                "block-": "The web application was built around four Design Principles aligned with the values of the Inter-American Development Bank and MegaEdu: Security First, Driven by Data, Friendly by Design, and Self-Explanatory. \n \n  The principles reflect a commitment to operating under the highest security standards, delivering content that is credible, clear, and up-to-date, offering an intuitive and welcoming experience that is always human and warm in tone, and ensuring full transparency through clear sources, reasoning, and explanations that make sense at a glance. \n \n The web application operates across 33 countries throughout Latin America and the Caribbean, with full support for three languages: Spanish, Portuguese, and English."
+            },
+            "credits": {
+                "block": "Design Lead \n Verena Pessim \n \n Product Design \n Vinícius Queiróz \n \n Coding \n Pedro Lima \n \n Project Manager \n Ana Luiza Prado \n \n Operations Director \n Thomaz Galvão \n \n Education Specialist \n Gabriela Gambi"
+            }
+        }
+    },
+    {
+        "year": "2025",
+        "project": "Jeitto",
+        "type": "App, Digital Design System, Product Concept",
+        "client": "Meiuca"
+    },
+    {
+        "year": "2025",
+        "project": "Rejane Carvalho Leite",
+        "type": "Coding, Product Concept, Visual Design, Website",
+        "client": "[-]"
+    },
+    {
+        "year": "2024",
+        "project": "Meio powered by Meiuca",
+        "type": "Product Concept, Visual Design, Website",
+        "client": "Meiuca"
+    },
+    {
+        "year": "2024",
+        "project": "Design Drops",
+        "type": "Product Concept, Visual Design, Website",
+        "client": "Valkiria Inteligência Criativa"
+    },
+    {
+        "year": "2024",
+        "project": "Galeria.earth",
+        "type": "Graphic Project, Painting, Website",
+        "client": "[-]"
+    },
+    {
+        "year": "2024",
+        "project": "Prego",
+        "type": "Graphic Project",
+        "client": "Sometimes V+V Work"
+    },
+    {
+        "year": "2024",
+        "project": "Estapar",
+        "type": "Digital Design System, Product Concept, Visual Design, Website",
+        "client": "Meiuca"
+    },
+    {
+        "year": "2024",
+        "project": "Mude Health",
+        "type": "App, Product Concept, Visual Design",
+        "client": "Meiuca"
+    },
+    {
+        "year": "2024",
+        "project": "Trânsito impedido",
+        "type": "Coding, Typography",
+        "client": "Sometimes V+V Work"
+    },
+    {
+        "year": "2024",
+        "project": "AI Q T",
+        "type": "Graphic Project, Independent Publication",
+        "client": "Sometimes V+V Work"
+    },
+    {
+        "year": "2024",
+        "project": "B&Partners",
+        "type": "Product Concept, Visual Design, Website",
+        "client": "Meiuca"
+    },
+    {
+        "year": "2024",
+        "project": "B.O.B aka Bars over bottles",
+        "type": "Campaign, Identity, Key Visual",
+        "client": "estúdio gole",
+        "images": [
+            "/images/bob/enzo.avif",
+            "/images/bob/trio-012.avif",
+            "/images/bob/trio-011.avif",
+            "/images/bob/trio-014.avif",
+            "images/bob/static-ooh-bob.avif",
+            "images/bob/early-concepts.gif"
+        ],
+        "info": {
+            "Project Information": {
+                "block": "We were invited by B.O.B to develop an institutional campaign aimed at increasing brand recognition and boosting sales for both the high-end target audience and new segments. Our task included identifying the key communication channels, creating the campaign narrative and storytelling, and devising the launch strategy. \n \n Part of our challenge was also to analyze the brand's strength relative to its competitors and define a strategic positioning for the brand through this campaign.",
+                "block-3": "\n Two new colors have been added to the brand's color scheme. The intention behind this addition is to evoke a sense of novelty for the consumer without losing familiarity. \n \n We call them Argila and Abóbora. Enzo Celulari was chosen as the face of the campaign due to his highly engaged audience on social issues. The label associated with Enzo, Social Entrepreneur, aligns perfectly with the campaign’s theme and Bars over bottles ambition to reach new audiences."
+            },
+            "credits": {
+                "block": "Creative direction \n Amanda Obeid, Gabriel Miranda, Giulia Barbero & Miguel Pixies \n \n Design \n Caio Couto, Gabriel Miranda & Vinícius Queiróz \n \n Motion Design \n Caio Couto, Rodrigo Tavares & Vinícius Queiróz \n \n Strategy \n Gabriel Miranda & Thamires Crepaldi \n \n Project Manager \n Thamires Crepaldi \n \n Copywriting \n Louis Vidovix \n \n Movie Director \n André Lion \n \n Executive Production \n Hwira Gibin & Leopoldo Caseiro \n \n Production Assistent \n Carolina Matos & Fernanda Rios \n \n Director of Photography \n Caetano Solerno \n \n Photography \n Brenno Medeiros, Isabelle Gantus, Romulo Lopes & Tamara dos Santos \n \n Post-Production \n SquadFX \n \n Styling \n Allan Gandhi & André Braune \n \n Type in use \n Rebond Grotesque by Extraset \n Azeret Mono by Displaay"
+            }
+        }
+    },
+    {
+        "year": "2023",
+        "project": "Baú do Bebê",
+        "type": "Digital Design System, E-commerce",
+        "client": "estúdio gole"
+    },
+    {
+        "year": "2023",
+        "project": "Wish",
+        "type": "App, Digital Design System",
+        "client": "Aprender Design School",
+        "info": {
+            "Project Information": {
+                "block": "O trabalho é resultado da atividade final do curso Base. O módulo foi ministrado pelo professor Edgard Kozlowski, do Aprender Design School.",
+                "block-2": "A atividade tem como proposta explorar e aplicar todos os conceitos exibidos durante as classes. Cada grupo recebe um tema e lista de funcionalidades que a aplicação precisa explorar.",
+                "block-3": "WISH TEM COMO OBJETIVO AJUDAR USUÁRIOS A PLANEJAR SUAS FUTURAS COMPRAS CRIANDO WISHLISTS, explorando listas públicas e rebendo alertas promocionais."
+            },
+            "credits": {
+                "group": "Jordy Kuster, Luiza Ongaratto, Meyrele Nascimento e Vinícius Queiróz.",
+                "type": "Mori Grotesk released Pangram Pangram.",
+                "type-2": "IBM Plex mono by Mike Abbink."
+            }
+        }
+    },
+    {
+        "year": "2023",
+        "project": "Kyraly",
+        "type": "Website",
+        "client": "estúdio gole"
+    },
+    {
+        "year": "2023",
+        "project": "Monti Content",
+        "type": "Website",
+        "client": "estúdio gole"
+    },
+    {
+        "year": "2023",
+        "project": "Danki",
+        "type": "Digital Design System, E-commerce",
+        "client": "estúdio gole",
+        "images": [
+            "/images/danki/danki-cover.gif",
+            "/images/danki/interaction-details.mp4"
+
+        ]
+    },
+    {
+        "year": "2023",
+        "project": "Sometimes V+V Work",
+        "type": "Visual Identity, Website",
+        "client": "Sometimes V+V Work",
+        "images": [
+            "/images/sometimesvvwork/site.png",
+            "/images/sometimesvvwork/portraitstudio.avif",
+            "/images/sometimesvvwork/compressedimage.avif",
+            "/images/sometimesvvwork/cursor-sized.avif",
+            "/images/sometimesvvwork/Slide_16_9_5.avif",
+            "/images/sometimesvvwork/Slide_16_9_3.avif",
+            "/images/sometimesvvwork/temp11.gif",
+            "/images/sometimesvvwork/logovv87.avif",
+            "/images/sometimesvvwork/feliz.avif",
+            "/images/sometimesvvwork/6.gif",
+            "/images/sometimesvvwork/logovv37.avif"
+        ],
+        "info": {
+            "Project Information": {
+                "block": "Sometimes V+V work. For those closest to them, V+V is the name of the duo formed by Vinícius Queiróz and Vitor Pêgo. Together, they develop a wide range of materials and repertoires centered on design. Their practice is guided by acidic undertones, countercultural influences, and experimental approaches that shape the direction of the project. \n \n",
+                "block-2": "Their working method resembles a form of physical construction translated into the digital realm. To raise a structure, one needs beams, bricks, and concrete; likewise, it is essential to allow time to act, enabling ideas to ferment and mature. \n \n  V+V emerged from a shared need to express themselves more freely within commercial projects, free from direct client interference. Guided by the motto “Sometimes We Work, Sometimes We Don’t,” they conduct their projects across extended intervals of activity and pause. \n \n Take your chances."
+            },
+            "credits": {
+                "block": "Design \n Vinícius Queiróz & Vitor Pêgo \n \n Coding \n Vinícius Queiróz \n \n Type in Use \n Arial Narrow by Robin Nicholas and Patricia Saunders"
+            }
+        }
+    },
+    {
+        "year": "2023",
+        "project": "Humans At Computer",
+        "type": "Coding, Typography",
+        "client": "Sometimes V+V Work",
+        "images": [
+            "/images/hac/hacc.png"
+        ],
+        "info": {
+            "Project Information": {
+                "block": "HAC, an acronym for Humans at Computer, is an acid, queerish, country, freaky, broken-pipe, ASCII terminal, modular, pixel, monospaced typeface. The name also functions as a wordplay on 'hack', a term widely used in digital culture. \n \n",
+                "block-2": "The typeface emerged as an experiment, without fixed rules, evolving through stretching, rescaling, and a range of other formal treatments applied to the letterforms. Its structure is entirely randomized, featuring multiple glyphs for a single sign. \n \n  The construction of HAC is grounded in a set of personal repertoires and high-impact conceptual and visual references. Among them, the Spotify Wrapped 2021 identity, developed internally by Spotify under the creative direction of Rasmus Wängelin, stands out alongside the typefaces Lÿno, by Karl Nawrot & Radim Peško, and Colt, by Mattox Shuler."
+            },
+            "credits": {
+                "block": "Design \n Vinícius Queiróz & Vitor Pêgo \n \n Coding \n Vinícius Queiróz \n \n Type Refine \n Vitor Pêgo \n \n Type in Use \n Space Mono by Colophon Foundry"
+            }
+        }
+    },
+    {
+        "year": "2023",
+        "project": "GrupoPlanta",
+        "type": "Visual Identity, Website",
+        "client": "estúdio gole"
+    },
+    {
+        "year": "2023",
+        "project": "Estúdio Gole",
+        "type": "Digital Design System, Website",
+        "client": "estúdio gole"
+    },
+    {
+        "year": "2023",
+        "project": "Utrail",
+        "type": "Digital Design System, Icons, Website",
+        "client": "estúdio gole"
+    },
+    {
+        "year": "2023",
+        "project": "B&B",
+        "type": "3d, Website",
+        "client": "Agência B&B"
+    },
+    {
+        "year": "2022",
+        "project": "Centopeia Vendèe",
+        "type": "Digital Design System, E-commerce, Visual Identity",
+        "client": "estúdio gole"
+    },
+    {
+        "year": "2022",
+        "project": "Shakti Yoga",
+        "type": "Digital Design System, E-commerce",
+        "client": "estúdio gole"
+    },
+    {
+        "year": "2022",
+        "project": "GreenKitchen",
+        "type": "Visual Identity",
+        "client": "estúdio gole"
+    },
+    {
+        "year": "2022",
+        "project": "Fábula: Mundão Miudinho",
+        "type": "Campaign, Key Visual",
+        "client": "biabum"
+    },
+    {
+        "year": "2021",
+        "project": "Yas",
+        "type": "Visual Identity",
+        "client": "Aprender Design School",
+        "info": {
+            "Project Information": {
+                "block": "As part of the final project for the Aprender Design school, within the Decoding Identities course, a playlist cover was developed with the objective of bringing Brazilian queer music to international contexts. \n \n The project stems from a central challenge: the definition of format and name. 'Yas,' an American slang term that gained global popularity, was adopted as the conceptual point of departure. From that linguistic element, the visual system also takes shape: the pull tab of a can is incorporated as a graphic sign. In Portuguese, 'lacre' carries associations with expressions of excellence and boldness, broadening the project's semantic field and reinforcing its expressive charge. \n \n",
+                "block-2": "The construction of the 'Yas' brand uses the letterform of the 'A' as the foundation for an amplification cone. The element is systematically positioned at the mouth of the portrayed individuals, establishing a direct parallel with vocal communication and evoking visual solutions found in Constructivist design. The reference is reinterpreted and combined with a contemporary aesthetic of an acid character, closely aligned with the concept of ugly beauty. \n \n The development of the graphic materials was guided by the premise of achieving a high degree of visual recognition alongside flexibility of application. The system was therefore designed to adapt to different photographs of featured artists while maintaining aesthetic consistency and a strong sense of identity."
+            },
+            "credits": {
+                "block": "Teachers \n Julia B. Aguiar & Carlos Bocai \n \n  Design \n Vinícius Queiróz"
+            }
+        },
+        "images": [
+            "/images/yas/art2.png",
+            "/images/yas/art2.png",
+            "/images/yas/yas1.png",
+            "/images/yas/yas2.png",
+            "/images/yas/lacre-rotation-loop.mp4"
+        ]
+    },
+    {
+        "year": "2021",
+        "project": "Terrá",
+        "type": "Website",
+        "client": "Valkiria Inteligência Criativa"
+    },
+    {
+        "year": "2021",
+        "project": "Ronaldo Rezende Studio",
+        "type": "Website",
+        "client": "Valkiria Inteligência Criativa"
+    },
+    {
+        "year": "2021",
+        "project": "Turbo",
+        "type": "Visual Identity",
+        "client": "[-]",
+        "info": {
+            "Project Information": {
+                "block": "JV Alberton, also known as J.V., is a Pop musician and songwriter whose work draws from Art Pop and Dance Pop influences.",
+                "block-3": "\n The Turbo identity, a Pop Ballad single of ethereal atmosphere, draws from the aesthetics of the 1980s and the Tumblr era of the 2010s. The visual direction seeks to represent nostalgia and the passage of time in an intimate and vintage manner. With the intent of aging the pieces, the materials were scanned to emulate wear and generate print textures. \n \n The lettering is inspired by automotive insignias found in vintage car models, accompanied by a small symbol referencing a road leading toward a sunset. The supporting typography and its layout convey a structured and direct sense of closure, reminiscent of cinematic ending sequences."
+            },
+            "credits": {
+                "block": "Creative direction \n Vinícius Queiróz \n \n Design \n João Victor Alberton, Victor Fernandes & Vinícius Queiróz \n \n Lettering \n Vinícius Queiróz \n \n Graphic Production \n Igor de March \n \n Typograph in Use \n Karrik by Jean-Baptiste Morizot & Lucas Le Bihan"
+            }
+        }
+    },
+    {
+        "year": "2021",
+        "project": "Calendário 2022",
+        "type": "Graphic Project",
+        "client": "[-]"
+    }
+]

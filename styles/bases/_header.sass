@@ -1,7 +1,153 @@
-.bio__text
+.hero__section
+    position: relative
+
+    .bio__text, .empty__lines
+        background-color: transparent
+
+    .empty__lines
+        border-color: $border-color
+
+    .hero__tagline
+        opacity: 1
+
+    .hero__cta, .hero__about__panel, .hero__about__section__title, .hero__about__row
+        color: invert($primary-color)
+
+    .hero [data-lines]
+        grid-column: 2 / -1
+        margin-right: -0.6rem
+
+    .hero__cta
+        background: none
+        border: none
+        cursor: pointer
+        padding: 0.15rem 0 0.3rem
+        grid-column: 2 / 4
+        font-family: 'basier_square_monoregular'
+        font-size: $font-size
+        letter-spacing: 0.03em
+        line-height: 150%
+        text-decoration: none
+        text-align: left
+        text-transform: uppercase
+
+    .hero__about__panel
+        grid-column: 2 / 4
+        max-height: 0
+        overflow: hidden
+        transition: max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1)
+
+    .hero__about__section
+        margin-top: 1rem
+
+    .hero__about__section__title
+        opacity: 0.4
+        margin-bottom: 0.3rem
+
+    .hero__about__row
+        display: grid
+        grid-template-columns: 1fr 1fr 1fr
+        gap: 1rem
+        padding: 0.15rem 0
+
+.hero
+    padding: 0.6rem
+    padding-top: 0.15rem
+    padding-bottom: 5rem
     display: grid
     grid-template-columns: 2fr 3fr
-    padding: 0 0.6rem 0.3rem
+    column-gap: 1rem
+
+    .hero__tagline
+        grid-column: 2
+        align-self: start
+
+
+
+.bio__text
+    display: grid
+    grid-template-columns: 1fr 1fr 2fr 1fr
+    padding: 0.15rem 0.6rem 0.3rem
+    gap: 1rem
+    background-color: $primary-color
+
+.hero__photo__wrapper
+    position: absolute
+    top: 0.15rem
+    right: 0.6rem
+    height: calc(100% - 0.15rem - 0.6rem)
+    cursor: pointer
+    border-radius: 8px
+    overflow: hidden
+
+    .hero__photo
+        height: 100%
+        width: auto
+        display: block
+
+    .hero__photo__overlay
+        position: absolute
+        inset: 0
+        display: flex
+        align-items: center
+        justify-content: center
+        opacity: 0
+        transition: opacity 0.3s ease
+
+        span
+            color: #ffffff
+            text-transform: uppercase
+            letter-spacing: 0.03em
+            font-size: $font-size
+
+    &:hover .hero__photo__overlay
+        opacity: 1
+
+.hero__bio__panel
+    height: auto
+
+    .hero__bio__section
+        border-top: 1px dotted $border-color
+        padding: 0.3rem 0.6rem 5rem
+        display: grid
+        grid-template-columns: 1fr 1fr 2fr 1fr
+        column-gap: 1rem
+        row-gap: 0.3rem
+
+        p
+            display: block
+            overflow: hidden
+
+        .hero__about__section__title
+            grid-column: 2
+            opacity: 0.4
+
+        .hero__about__entry
+            grid-column: 3 / 5
+            display: grid
+            grid-template-columns: 2fr 1fr
+            column-gap: 1rem
+            padding: 0.15rem 0
+
+            & ~ .hero__about__entry
+                border-top: 1px dotted $border-color
+                padding-top: 0.3rem
+
+        .hero__about__row
+            display: grid
+            grid-template-columns: 1fr 1fr
+            column-gap: 1rem
+            overflow: hidden
+            min-width: 0
+
+            p
+                min-width: 0
+                overflow: hidden
+
+        .hero__about__date
+            align-self: start
+            min-width: 0
+            overflow: hidden
 
 .info__text
     display: grid
@@ -29,4 +175,15 @@
 
 @media screen and (min-width: 728px)
     .bio__text, .info__text
-        grid-template-columns:  1fr 4fr
+        grid-template-columns:  1fr 1fr 2fr 1fr
+
+    .hero
+        grid-template-columns: 1fr 1fr 2fr 1fr
+
+        .hero__tagline
+            grid-column: 3
+            grid-row: 1
+
+        .bio__text .hero__photo
+            grid-column: 4
+            justify-self: end
