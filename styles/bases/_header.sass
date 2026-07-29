@@ -1,3 +1,6 @@
+@use "sass:color"
+@use "../helpers/variables" as *
+
 .hero__banner
     position: fixed
     inset: 0
@@ -70,7 +73,7 @@
         opacity: 1
 
     .hero__cta, .hero__about__panel, .hero__about__section__title, .hero__about__row
-        color: invert($primary-color)
+        color: color.invert($primary-color)
 
     .hero [data-lines]
         grid-column: 2 / -1

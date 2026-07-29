@@ -1,3 +1,15 @@
+@use "sass:color"
+@use './helpers/variables' as *
+@use './helpers/reset'
+
+@use './bases/navbar'
+@use './bases/header'
+@use './bases/text'
+@use './bases/grids'
+@use './bases/video'
+@use './bases/loader'
+@use './bases/carousel'
+
 *
   padding: 0
   margin: 0
@@ -5,20 +17,9 @@
   list-style: none
   border: 0
 
-@import './helpers/_variables'
-@import './helpers/_reset'
-
-@import './bases/_navbar'
-@import './bases/_header'
-@import './bases/_text'
-@import './bases/_grids'
-@import './bases/_video'
-@import './bases/_loader'
-@import './bases/_carousel'
-
 body
   background-color: $primary-color
-  color: invert($primary-color)
+  color: color.invert($primary-color)
   font-family: 'basier_square_monoregular'
   overflow-y: scroll
   min-height: 100vh

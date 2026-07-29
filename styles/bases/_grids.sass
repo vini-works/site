@@ -1,3 +1,6 @@
+@use "sass:color"
+@use "../helpers/variables" as *
+
 @mixin dividers__gap
     border-top: 1px dotted $border-color
     padding: $spacing-sm $spacing
@@ -51,7 +54,7 @@
         .item__project__list__project,
         .item__project__list__type,
         .item__project__list__client
-            color: invert($primary-color)
+            color: color.invert($primary-color)
 
     .project__details
         @include dividers__gap
@@ -170,7 +173,7 @@ body:not(.content-loaded) #project__container
     text-transform: uppercase
     letter-spacing: 0.03em
     line-height: 150%
-    color: invert($primary-color)
+    color: color.invert($primary-color)
     padding-bottom: 0.2em
 
 @media screen and (max-width: 1023px)
