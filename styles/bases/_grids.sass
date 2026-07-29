@@ -1,19 +1,19 @@
 @mixin dividers__gap
     border-top: 1px dotted $border-color
-    padding: 0.3rem 0.6rem
+    padding: $spacing-sm $spacing
 
 .project__list
     width: 100%
 
 .project__info
-    padding: 0 0.6rem 0.3rem
+    padding: 0 $spacing $spacing-sm
     display: flex
     flex-direction: column
-    gap: 0.6rem
+    gap: $spacing
 
     &__section__title
         opacity: 0.4
-        margin-bottom: 0.3rem
+        margin-bottom: $spacing-sm
 
     .credits__toggle
         cursor: pointer
@@ -67,7 +67,7 @@
             display: none
 
         &.no-match
-            padding: 0.3rem 0
+            padding: $spacing-sm 0
 
         & .item__project__list__client,
         .item__project__list__type
@@ -172,6 +172,14 @@ body:not(.content-loaded) #project__container
     line-height: 150%
     color: invert($primary-color)
     padding-bottom: 0.2em
+
+@media screen and (max-width: 1023px)
+    .project__info__grid
+        grid-template-columns: 1fr
+        row-gap: 0
+
+    .credits__accordion
+        grid-column: 1
 
 @media screen and (min-width: 728px)
     .hero__tagline

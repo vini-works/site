@@ -1,0 +1,12 @@
+[
+    {
+        "type": "image",
+        "src": "images/bob/trio-012.avif",
+        "alt": ""
+    },
+     {
+        "type": "video",
+        "src": "images/bob/bob-case-ooh-horizontal.mp4",
+        "alt": ""
+    }
+]

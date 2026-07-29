@@ -1,3 +1,62 @@
+.hero__banner
+    position: fixed
+    inset: 0
+    z-index: 1000
+    overflow: hidden
+    background-color: #c8c8c8
+
+    .hero__slides
+        position: absolute
+        inset: 0
+
+    .hero__slide
+        position: absolute
+        inset: 0
+        opacity: 0
+        transition: opacity 0.6s ease
+
+        &.is-active
+            opacity: 1
+
+        img, video
+            width: 100%
+            height: 100%
+            object-fit: cover
+            object-position: center
+            display: block
+            border-radius: 0
+
+    .hero__banner__info
+        position: absolute
+        top: 50%
+        left: 50%
+        transform: translate(-50%, -50%)
+        background-color: $primary-color
+        padding: 0 $spacing-xs
+        display: flex
+        justify-content: space-between
+        align-items: baseline
+        max-width: 50%
+        width: 50%
+
+        .hero__banner__name
+            font-family: 'basier_square_monoregular'
+            font-size: $font-size
+            letter-spacing: 0.03em
+            text-transform: uppercase
+
+        .hero__banner__cta
+            background: none
+            border: none
+            cursor: pointer
+            padding: 0
+            color: inherit
+            font-family: 'basier_square_monoregular'
+            font-size: $font-size
+            letter-spacing: 0.03em
+            text-transform: uppercase
+            text-decoration: none
+
 .hero__section
     position: relative
 
@@ -15,13 +74,13 @@
 
     .hero [data-lines]
         grid-column: 2 / -1
-        margin-right: -0.6rem
+        margin-right: -$spacing
 
     .hero__cta
         background: none
         border: none
         cursor: pointer
-        padding: 0.15rem 0 0.3rem
+        padding: 0.15rem 0 $spacing-sm
         grid-column: 2 / 4
         font-family: 'basier_square_monoregular'
         font-size: $font-size
@@ -42,7 +101,7 @@
 
     .hero__about__section__title
         opacity: 0.4
-        margin-bottom: 0.3rem
+        margin-bottom: $spacing-sm
 
     .hero__about__row
         display: grid
@@ -51,7 +110,7 @@
         padding: 0.15rem 0
 
 .hero
-    padding: 0.6rem
+    padding: $spacing
     padding-top: 0.15rem
     padding-bottom: 5rem
     display: grid
@@ -67,17 +126,16 @@
 .bio__text
     display: grid
     grid-template-columns: 1fr 1fr 2fr 1fr
-    padding: 0.15rem 0.6rem 0.3rem
+    padding: $spacing-sm $spacing
     gap: 1rem
     background-color: $primary-color
 
 .hero__photo__wrapper
     position: absolute
-    top: 0.15rem
-    right: 0.6rem
-    height: calc(100% - 0.15rem - 0.6rem)
+    top: $spacing-sm
+    right: $spacing
+    height: calc(100% - $spacing-sm - $spacing)
     cursor: pointer
-    border-radius: 8px
     overflow: hidden
 
     .hero__photo
@@ -108,11 +166,11 @@
 
     .hero__bio__section
         border-top: 1px dotted $border-color
-        padding: 0.3rem 0.6rem 5rem
+        padding: $spacing-sm $spacing 5rem
         display: grid
         grid-template-columns: 1fr 1fr 2fr 1fr
         column-gap: 1rem
-        row-gap: 0.3rem
+        row-gap: $spacing-sm
 
         p
             display: block
@@ -131,7 +189,7 @@
 
             & ~ .hero__about__entry
                 border-top: 1px dotted $border-color
-                padding-top: 0.3rem
+                padding-top: $spacing-sm
 
         .hero__about__row
             display: grid
@@ -152,26 +210,72 @@
 .info__text
     display: grid
     grid-template-columns: 2fr 3fr
-    padding: 0 0.6rem 0.3rem
+    padding: 0 $spacing $spacing-sm
 
     .column__4
-        padding-top: 0.6rem
+        padding-top: $spacing
         display: block
 
     .toggle-container
-        padding-top: 0.6rem
+        padding-top: $spacing
 
     .addicional
         display: flex
         flex-direction: column
 
 .ref__text
-    padding: 0 0.6rem 0.6rem
+    padding: 0 $spacing $spacing
     display: grid
     grid-template-columns: 1fr 1fr 3fr
 
     p
         grid-column-start: 3
+
+@media screen and (max-width: 1023px)
+    .hero__banner__info
+        width: calc(100% - #{$spacing} * 2)
+        max-width: calc(100% - #{$spacing} * 2)
+        left: $spacing
+        transform: translateY(-50%)
+
+    .bio__text
+        grid-template-columns: 1fr 1fr
+        padding: $spacing
+
+        p:nth-child(2)
+            grid-column: 1 / -1
+            grid-row: 2
+
+    .hero__photo__wrapper
+        position: relative
+        top: auto
+        right: auto
+        height: auto
+        grid-column: 2
+        grid-row: 1
+        justify-self: end
+
+        .hero__photo
+            width: 50px
+            height: auto
+            max-width: 50px
+
+    .hero
+        grid-template-columns: 1fr
+        padding-bottom: 2rem
+
+        .hero__tagline
+            grid-column: 1
+
+    .hero__bio__panel
+        .hero__bio__section
+            grid-template-columns: 1fr
+
+            .hero__about__section__title
+                grid-column: 1
+
+            .hero__about__entry
+                grid-column: 1
 
 @media screen and (min-width: 728px)
     .bio__text, .info__text

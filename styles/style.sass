@@ -5,7 +5,7 @@
   list-style: none
   border: 0
 
-@import './helpers/_variablesLight'
+@import './helpers/_variables'
 @import './helpers/_reset'
 
 @import './bases/_navbar'
@@ -22,7 +22,12 @@ body
   font-family: 'basier_square_monoregular'
   overflow-y: scroll
   min-height: 100vh
-  scrollbar-gutter: stable
+
+body.hero-locked,
+html.hero-locked
+  overflow: hidden !important
+  overscroll-behavior: none
+  touch-action: none
 
 @font-face
   font-family: 'basier_square_monoregular'

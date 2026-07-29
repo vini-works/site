@@ -1,5 +1,7 @@
 import { renderProjects } from './renderProjects.js';
 import { initPageLoader } from './pageLoader.js';
+import { initHeroLockScreen } from './heroLockScreen.js';
+import { initHeroSlideshow } from './heroSlideshow.js';
 
 function initHeroAbout(personalData) {
     const cta = document.querySelector('.hero__cta');
@@ -107,6 +109,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderProjects(projectsData, projectContainer);
     initHeroAbout(personalData);
     initPhotoCta(personalData);
+    initHeroLockScreen();
+    await initHeroSlideshow();
     // initPageLoader(); // temporariamente desabilitado
     document.body.classList.add('page-loaded', 'content-loaded');
 });

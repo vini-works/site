@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="hero-locked">
 
 <head>
   <meta charset="UTF-8" />
@@ -25,12 +25,20 @@
 
   <script src="https://player.vimeo.com/api/player.js"></script>
   <!-- Sass Compilado -->
-  <link rel="stylesheet" id="themeStylesheetLink" href="./styles/style.css" />
+  <link rel="stylesheet" id="themeStylesheetLink" href="./styles/style.sass" />
 
   <link rel="stylesheet" href="https://use.typekit.net/lpe8txe.css">
 </head>
 
-<body>
+<body class="hero-locked">
+  <div class="hero__banner">
+    <div class="hero__slides"></div>
+    <div class="hero__banner__info">
+      <p class="hero__banner__name">Vinícius Queiróz</p>
+      <button class="hero__banner__cta">info</button>
+    </div>
+  </div>
+
   <section class="hero__section">
     <div class="bio__text">
       <p>Vinícius Queiróz</p>
