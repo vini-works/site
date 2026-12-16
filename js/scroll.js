@@ -28,6 +28,7 @@
 
   window.addEventListener("wheel", (e) => {
     if (/Mobi|Android/i.test(navigator.userAgent)) return;
+    if (e.ctrlKey) return; // zoom do navegador: pinça no trackpad ou Ctrl com a roda
     e.preventDefault();
 
     const delta = e.deltaMode === 1 ? e.deltaY * 30 : e.deltaY * 0.6;

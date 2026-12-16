@@ -1,12 +1,13 @@
 @use "../helpers/variables" as *
 
-// Destaques da página principal
+// Destaques da página principal: uma coluna cada (ou duas, com "wide"), nas mesmas quatro da lista e da barra
 .featured
     display: grid
-    grid-template-columns: repeat(3, 1fr)
+    grid-template-columns: repeat(4, 1fr)
     align-items: start
     gap: $gap
-    padding: $gap $gap 130px
+    // o espaço até a lista vem do título Index
+    padding: $gap $gap 0
 
 .featured__item
     > a:first-child
@@ -17,6 +18,22 @@
 
         img, video
             transition: scale 0.8s cubic-bezier(0.16, 1, 0.3, 1)
+
+// Duas colunas, com a mesma altura dos vizinhos; no celular volta à proporção do JSON
+@media screen and (min-width: 728px)
+    .featured__item--wide
+        grid-column: span 2
+        align-self: stretch
+
+        > :first-child
+            position: relative
+            flex: 1
+
+        .media__frame
+            position: absolute
+            inset: 0
+            width: 100%
+            height: 100%
 
 .featured__label
     padding: $gap
@@ -71,15 +88,12 @@ a.project__row
     .project__year, .project__name
         @include link
 
-    &:hover, &:focus-visible, &[aria-expanded="true"]
-        .project__year, .project__name
-            font-weight: 700
+    .project__meta
+        color: $link
 
-// No tema claro o destaque é cinza escuro, então o texto fica branco
-[data-theme="light"] :is(.project__row:is(:hover, :focus-visible, [aria-expanded="true"]), .featured__item:has(a:hover, a:focus-visible))
-    --link: #{$paper}
-    --disabled: #{$paper}
-    --text-soft: #{$paper}
+    &:hover, &:focus-visible, &[aria-expanded="true"]
+        .project__year, .project__name, .project__meta
+            font-weight: 700
 
 // Com mouse, os tipos só aparecem na linha apontada
 @media (hover: hover)
@@ -92,7 +106,7 @@ a.project__row
     padding: $gap
 
 .slideshow__stage
-    height: 80vh
+    height: calc(80vh / var(--zoom, 1))
     background-color: $surface
 
     img, video
@@ -145,7 +159,6 @@ a.project__row
 @media screen and (max-width: 727px)
     .featured
         grid-template-columns: 1fr
-        padding-bottom: $block
 
     .project__row
         grid-template-columns: 4rem 1fr

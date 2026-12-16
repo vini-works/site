@@ -22,7 +22,7 @@
   <!-- fundo escuro já antes do CSS, para não piscar branco -->
   <meta name="color-scheme" content="dark" />
   <script src="/js/theme.js"></script>
-  <script src="/js/fallingSquares.js"></script>
+  <script src="/js/zoom.js"></script>
 
   <!-- a fonte da barra chega antes do texto, para ele não piscar ao trocar de página -->
   <link rel="preload" href="/styles/fonts/abc-areal-variable.woff2" as="font" type="font/woff2" crossorigin />
@@ -39,14 +39,17 @@
       <a href="mailto:mail@vinicius-queiroz.work">mail@vinicius-queiroz.work</a>
       <button class="theme__toggle" type="button" aria-label="Switch between light and dark mode"></button>
     </nav>
+    <div class="site__zoom" role="group" aria-label="Zoom">
+      <button class="zoom__in" type="button" aria-label="Zoom in"></button>
+      <output class="zoom__level">0</output>
+      <button class="zoom__out" type="button" aria-label="Zoom out"></button>
+    </div>
   </header>
-  <!-- logo após a barra, para os dois aparecerem juntos na primeira pintura -->
-  <script>startFallingSquares()</script>
 
   <main id="case__container" data-case="bob"></main>
 
   <section class="extra__cases">
-    <h2 class="display__title">Extra cases</h2>
+    <h2 class="display__title">Index</h2>
     <div class="project__table" id="project__container"></div>
   </section>
 

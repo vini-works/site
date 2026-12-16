@@ -4,6 +4,7 @@ export function renderFeatured(items, container) {
     items.forEach((item) => {
         const card = createFigure(item);
         card.classList.add('featured__item');
+        if (item.wide) card.classList.add('featured__item--wide');
 
         // sem href o projeto ainda não tem case: a etiqueta aparece sem link
         const label = document.createElement(item.href ? 'a' : 'p');

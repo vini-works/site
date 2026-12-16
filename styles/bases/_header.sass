@@ -23,10 +23,10 @@
     max-width: $site-width * 0.75 + 2.5px
     padding: 5px $gap
     background-color: $bar
-    color: $primary-color
+    color: $bar-text
     white-space: nowrap
     // em janelas estreitas o e-mail encolhe para caber na coluna; a altura não muda
-    font-size: min(16px, 2vw)
+    font-size: min(16px, 2vw / var(--zoom, 1))
     line-height: $nav-height - 10px
 
     a
@@ -47,7 +47,7 @@
     height: $nav-height
     padding: 0 $gap
     background-color: $bar
-    color: $primary-color
+    color: $bar-text
     cursor: pointer
 
     // desenhada em CSS para ter o mesmo tamanho em qualquer sistema
@@ -62,11 +62,70 @@
 [data-theme="light"] .theme__toggle::before
     background-color: transparent
 
+// Zoom: no meio da borda direita da janela. Cada bloco tem o tamanho do botão de tema
+// e cresce ou diminui junto com ele
+.site__zoom
+    position: fixed
+    top: 50%
+    right: 0
+    z-index: 10
+    display: flex
+    flex-direction: column
+    translate: 0 -50%
+
+    button, output
+        display: flex
+        align-items: center
+        justify-content: center
+        width: 11px + $gap * 2
+        height: $nav-height
+        color: $ink
+        font: inherit
+
+    button
+        cursor: pointer
+
+// cores iguais nos dois temas
+.zoom__in
+    background-color: $positive
+
+    // triângulo desenhado em CSS, do tamanho da bolinha do tema
+    &::before
+        content: ""
+        width: 11px
+        height: 10px
+        background-color: currentColor
+        clip-path: polygon(50% 0, 100% 100%, 0 100%)
+
+.site__zoom .zoom__out
+    background-color: $negative
+    color: $paper
+
+    // quadrado um pouco menor que o triângulo, para os dois terem o mesmo peso
+    &::before
+        content: ""
+        width: 9px
+        height: 9px
+        background-color: currentColor
+
+.site__zoom .zoom__level
+    background-color: $banner-highlight
+    color: $paper
+
+// no último nível de cada lado, só o sinal recua; o bloco segue inteiro
+[data-zoom="2"] .site__zoom .zoom__in
+    color: rgba($ink, 0.3)
+    cursor: default
+
+[data-zoom="-2"] .site__zoom .zoom__out
+    color: rgba($paper, 0.3)
+    cursor: default
+
 // Blocos lado a lado; sem espaço na linha, cada um desce inteiro
 .site__banner
     display: flex
     flex-wrap: wrap
-    color: $ink
+    color: $banner-text
 
     span
         padding: 5px $gap
@@ -76,10 +135,10 @@
         background-color: $banner-highlight
         color: $paper
 
-// As mesmas três colunas dos destaques: foto, empresa e função
+// As quatro colunas do site: foto, respiro, empresa e função
 .about__content
     display: grid
-    grid-template-columns: repeat(3, 1fr)
+    grid-template-columns: repeat(4, minmax(0, 1fr))
     grid-template-rows: auto auto 1fr
     gap: $gap
     // sem respiro embaixo: os destaques já começam com $gap
@@ -98,11 +157,15 @@
     align-self: start
 
 .about__section
-    grid-column: 2 / -1
+    grid-column: 3 / -1
 
     // somado ao vão da grade, dá $block entre as duas listas
     & + &
         margin-top: $block - $gap
+
+    // respiro depois do último item, igual ao que separa as listas
+    &:last-child
+        padding-bottom: $block - $gap
 
     // faixa cinza-escura nos dois temas; ela já separa, então o primeiro item fica sem linha
     .label
@@ -115,9 +178,10 @@
 
 .about__row
     display: grid
-    grid-template-columns: repeat(2, 1fr)
+    // o código precisa de 312px; sem esse espaço (janela menor ou zoom), desce para baixo do nome
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 312px), 1fr))
     align-items: baseline
-    gap: $gap
+    gap: 0 $gap
     padding: 6px 0
     // linha só entre os itens
     border-top: $divider
@@ -144,7 +208,11 @@
     font-family: $font-mono
     font-size: 13px
     line-height: 21.6px
-    letter-spacing: 0
+    // um pouco mais justo, para cada chave caber em uma linha da coluna
+    letter-spacing: -0.02em
+
+    p
+        max-width: none
 
 // recuo de dois caracteres, como em um arquivo formatado
 .about__entry
@@ -153,16 +221,6 @@
 // a primeira chave é o cargo ou o curso
 .about__entry:nth-child(2) .about__value
     color: $text-color
-
-// colunas menores: o código usa a largura toda, para cada chave caber em uma linha
-@media screen and (max-width: 1399px)
-    .about__row p
-        max-width: none
-
-@media screen and (max-width: 1119px)
-    .about__row
-        grid-template-columns: 1fr
-        gap: 0
 
 @media screen and (max-width: 727px)
     .site__header:not(.site__header--overlay)
@@ -181,6 +239,10 @@
         position: static
         height: auto
         margin: -5px (-$gap)
+
+    // no celular, o gesto de pinça já faz isso
+    .site__zoom
+        display: none
 
     .about__content
         grid-template-columns: 1fr

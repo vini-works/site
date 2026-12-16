@@ -1,13 +1,15 @@
 @use "../helpers/variables" as *
 
-// A imagem deixa espaço para o título do primeiro bloco aparecer na primeira tela:
-// respiro de cima + título (39px) + respiro de baixo
-$hero-rest: $section + 39px + $block
-
+// A imagem ocupa a tela inteira, além da largura máxima do site
 .case__hero
     position: relative
-    height: calc(100vh - #{$hero-rest})
-    height: calc(100svh - #{$hero-rest})
+    // cobre as bordas laterais do site
+    z-index: 1
+    // dividido pelo zoom, que também escala vw e vh
+    width: calc(100vw / var(--zoom, 1))
+    height: calc(100vh / var(--zoom, 1))
+    height: calc(100svh / var(--zoom, 1))
+    margin-left: calc(50% - 50vw / var(--zoom, 1))
     overflow: hidden
     background-color: $surface
 
@@ -19,7 +21,8 @@ $hero-rest: $section + 39px + $block
 
 .case__title
     position: absolute
-    left: 0
+    // alinhado ao corpo do site, não à imagem
+    left: $site-edge
     bottom: 0
     box-sizing: content-box
     padding: 25px $gap

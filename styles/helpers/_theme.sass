@@ -4,6 +4,9 @@
     color-scheme: dark
     --background: #000000
     --bar: #ff0000
+    --bar-text: #000000
+    --banner: #0000ff
+    --banner-text: #ffffff
     --text: #ffffff
     --text-strong: rgba(255, 255, 255, 0.75)
     --text-medium: rgba(255, 255, 255, 0.65)
@@ -11,9 +14,10 @@
     --link: #ff0000
     --disabled: #808080
     --highlight: #0000ff
-    --name-text: #00ff00
+    --name: #00ff00
+    --name-text: var(--name)
     --name-block: transparent
-    --border: #404040
+    --border: #1a1a1a
     --surface: #1a1a1a
     --surface-home: #1a1a1a
     --selection: #404040
@@ -21,18 +25,22 @@
 :root[data-theme="light"]
     color-scheme: light
     --background: #ffffff
-    --bar: #000000
+    --bar: #ffff00
+    --bar-text: #0000ff
+    --banner: #00ffff
+    --banner-text: #000000
     --text: #000000
     --text-strong: rgba(0, 0, 0, 0.7)
     --text-medium: rgba(0, 0, 0, 0.6)
     --text-soft: rgba(0, 0, 0, 0.4)
     --link: #0000ff
     --disabled: #999999
-    --highlight: #404040
-    // meu nome: verde no texto sobre fundo escuro, no bloco sobre fundo claro
+    --highlight: #ffff00
+    // meu nome: verde no texto do tema escuro, rosa no bloco do tema claro
+    --name: #ff00ff
     --name-text: #000000
-    --name-block: #00ff00
-    --border: #cbcbcb
+    --name-block: var(--name)
+    --border: #e5e5e5
     --surface: #f2f2f2
     --surface-home: #f0f0f0
     --selection: #000fff

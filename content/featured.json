@@ -13,6 +13,7 @@
     {
         "label": "B.O.B",
         "href": "/bob/",
+        "wide": true,
         "src": "/images/bob/enzo.avif",
         "alt": "Enzo Celulari arranging B.O.B solid bars on a table",
         "ratio": "3 / 4"

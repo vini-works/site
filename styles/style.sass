@@ -18,6 +18,8 @@
 
 body
   position: relative
+  // escala definida em zoom.js
+  zoom: var(--zoom, 1)
   // a mesma conta da barra fixa, para as bordas coincidirem em qualquer zoom
   margin: 0 $site-edge
   background-color: $primary-color
@@ -27,15 +29,17 @@ body
   line-height: 1.35
   letter-spacing: -0.02em
   overflow-y: scroll
-  min-height: 100vh
+  min-height: calc(100vh / var(--zoom, 1))
 
-  // bordas só quando sobra espaço nas laterais; ficam por fora e não empurram o conteúdo
-  @media (min-width: #{$site-width + 2px})
+  // bordas só quando sobra espaço nas laterais (data-framed vem de zoom.js, que conhece a escala);
+  // ficam por fora e não empurram o conteúdo
+  [data-framed] &
     &::before, &::after
       content: ""
       position: absolute
       top: 0
       bottom: 0
+      // borda, e não fundo: o navegador arredonda a espessura igual à das outras linhas
       border-left: $divider
 
     &::before
