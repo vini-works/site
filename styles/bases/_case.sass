@@ -152,8 +152,10 @@ $hero-rest: $section + 39px + $block
     .case__section, .case__figure
         max-width: none
 
+    // coluna estreita: a hifenização evita buracos no texto justificado
     .case__text
-        text-align: left
+        -webkit-hyphens: auto
+        hyphens: auto
 
     .case__gallery .media__caption,
     .case__gallery__row .media:not(:only-child) .media__caption
