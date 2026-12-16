@@ -1,88 +1,60 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="hero-locked">
+<html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8" />
-
-  <meta property="og:title" content="Vinícius Queiróz" />
-  <meta property="og:locale" content="pt_br" />
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vinícius Queiróz</title>
 
-  <meta name="description" content="Product & Multidisciplinary Designer">
+  <meta name="description" content="Product &amp; Multidisciplinary Designer">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Vinícius Queiróz">
-  <meta name="twitter:description" content="Product & Multidisciplinary Designer">
+  <meta name="twitter:description" content="Product &amp; Multidisciplinary Designer">
   <meta name="twitter:image" content="https://vinicius-queiroz.work/images/ogp-home.png">
 
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Vinícius Queiróz">
-  <meta property="og:description" content="Product & Multidisciplinary Designer">
+  <meta property="og:description" content="Product &amp; Multidisciplinary Designer">
   <meta property="og:url" content="https://vinicius-queiroz.work/">
   <meta property="og:image" content="https://vinicius-queiroz.work/images/ogp-home.png">
   <meta property="og:type" content="website">
 
-  <script src="https://player.vimeo.com/api/player.js"></script>
-  <!-- Sass Compilado -->
-  <link rel="stylesheet" id="themeStylesheetLink" href="./styles/style.css" />
+  <!-- fundo escuro já antes do CSS, para não piscar branco -->
+  <meta name="color-scheme" content="dark" />
+  <script src="/js/theme.js"></script>
+  <script src="/js/fallingSquares.js"></script>
 
-  <link rel="stylesheet" href="https://use.typekit.net/lpe8txe.css">
+  <!-- a fonte da barra chega antes do texto, para ele não piscar ao trocar de página -->
+  <link rel="preload" href="/styles/fonts/abc-areal-variable.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Sass Compilado -->
+  <link rel="stylesheet" id="themeStylesheetLink" href="/styles/style.css" />
 </head>
 
-<body class="hero-locked">
-  <div class="hero__banner">
-    <div class="hero__slides"></div>
-    <div class="hero__banner__info">
-      <p class="hero__banner__name">Vinícius Queiróz</p>
-      <button class="hero__banner__cta">info</button>
-    </div>
-  </div>
+<body>
+  <header class="site__header">
+    <nav class="site__nav">
+      <a class="own__name" href="/">Vinícius Queiróz</a>
+      <a class="about__toggle" href="#about" aria-expanded="false" aria-controls="about">About</a>
+      <a href="mailto:mail@vinicius-queiroz.work">mail@vinicius-queiroz.work</a>
+      <button class="theme__toggle" type="button" aria-label="Switch between light and dark mode"></button>
+    </nav>
+    <p class="site__banner">
+      <span>Product and multidisciplinary designer in Cuiabá → Brazil, working across interfaces, editorial systems and signage.</span>
+      <span class="site__banner__highlight">Open to full-time roles.</span>
+      <span>Independent practice as 1/2 of @vvvvworkvvvv.</span>
+    </p>
+  </header>
+  <!-- logo após a barra, para os dois aparecerem juntos na primeira pintura -->
+  <script>startFallingSquares()</script>
 
-  <section class="hero__section">
-    <div class="bio__text">
-      <p>Vinícius Queiróz</p>
-      <p>
-        Inquiries, collaboration or portfolio requests may be directed to <a
-          href="mailto:mail@vinicius-queiroz.work">mail[at]vinicius-queiroz.work</a>
-      </p>
-      <div class="hero__photo__wrapper">
-        <img class="hero__photo" src="images/me.jpg" alt="Vinícius Queiróz" />
-        <div class="hero__photo__overlay"><span>about</span></div>
-      </div>
-    </div>
-    <div class="hero">
-      <p class="project__info__section__title">info</p>
-      <p class="hero__tagline">Senior product and multidisciplinary designer based in Cuiabá, Brazil and currently shaping
-        at
-        Ruler.
-        Focused on interfaces, editorial systems, and signage. A practice driven by visual rhythm, spatial tension, and
-        structural clarity. Emphasis on design that engages perception beyond the surface: grounded and intentional.
-      </p>
-      <div class="hero__about__panel"></div>
-    </div>
-  </section>
+  <main>
+    <section class="featured" id="featured__container"></section>
+    <section class="project__table" id="project__container"></section>
+  </main>
 
-  <div class="hero__bio__panel"></div>
-  <div id="project__container"></div>
-  <div data-lines="125"></div>
-
-  <!--
-  <div id="loader-overlay">
-    <div id="child-overlay">
-    </div>
-  </div>
--->
-  <div class="info__text">
-    <p id="device-info"></p>
-  </div>
-
-  <div data-lines="5"></div>
-
-  <script type="module" src="js/main.js"></script>
-  <!-- <script src="js/loader.js"></script> -->
-  <script src="js/lines.js"></script>
-  <script src="js/scroll.js"></script>
+  <script type="module" src="/js/main.js"></script>
+  <script src="/js/scroll.js"></script>
 </body>
 
 </html>

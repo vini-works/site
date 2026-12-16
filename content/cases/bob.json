@@ -1,0 +1,354 @@
+{
+    "title": "B.O.B",
+    "project": "B.O.B",
+    "hero": {
+        "src": "/images/bob/enzo.avif",
+        "alt": "Enzo Celulari arranging B.O.B solid bars on a table",
+        "position": "50% 0%"
+    },
+    "blocks": [
+        {
+            "type": "text",
+            "mark": "*",
+            "label": "Project brief",
+            "paragraphs": [
+                "B.O.B. set out to develop a brand campaign to increase brand awareness, strengthen its competitive positioning, and drive sales, reaching both higher-income audiences and new markets."
+            ]
+        },
+        {
+            "type": "contents",
+            "mark": "**",
+            "label": "The big picture"
+        },
+        {
+            "type": "text",
+            "mark": "***",
+            "label": "The Ambition to Elevate",
+            "id": "ambition",
+            "paragraphs": [
+                "The strategy for B.O.B. was built around the idea of raising the bar across every aspect of the self-care experience, making it more practical, efficient, durable, and meaningful. This ambition took shape in the tagline “Raise That Bar”, capturing the brand’s purpose of going beyond expectations and setting a new standard for the category."
+            ]
+        },
+        {
+            "type": "text",
+            "mark": "***",
+            "label": "Pushing the Visual Bar",
+            "id": "visual-bar",
+            "paragraphs": [
+                "The starting point was an in-depth exploration of B.O.B.’s existing brand materials and visual codes, understanding how the brand expressed itself, which graphic resources shaped its identity, and what could be explored to elevate its communication.",
+                "This exploration needed to balance two key directions: creating a campaign that looked different from what had been done before, while preserving the elements that made B.O.B. recognizable. With this balance in mind, the first proposal aimed to expand the brand’s visual language, exploring new possibilities without breaking away from its fundamental codes."
+            ]
+        },
+        {
+            "type": "figure",
+            "src": "/images/bob/brand-graphics.avif",
+            "alt": "Five shapes derived from B.O.B bars, in green, beige, pink and orange",
+            "ratio": "726 / 473",
+            "caption": "Brand graphics derived from the bar motif."
+        },
+        {
+            "type": "text",
+            "paragraphs": [
+                "By examining the brand’s graphic elements, originally developed as abstractions of products in its portfolio, alongside the use of <em>color shading</em>, an opportunity emerged to explore color, shapes, and photography as visual expressions of the concept of elevation.",
+                "The color studies of <a href=\"https://www.albersfoundation.org/\" target=\"_blank\" rel=\"noopener\">Josef Albers</a>, introduced to me by a close friend, became an inspiration for the compositions. Drawing from this reference, the exploration of color and modularity took shape, building a visual language that translated and reinforced the brand’s central idea: raising the bar."
+            ]
+        },
+        {
+            "type": "figure",
+            "src": "/images/bob/color-progression.gif",
+            "alt": "Animated study of color progression and shading",
+            "ratio": "4096 / 2747",
+            "caption": "Building the color progression and shading."
+        },
+        {
+            "type": "text",
+            "paragraphs": [
+                "The tagline also played an important role in shaping the visual concept. Initially, the idea was expressed through the displacement of elements within the compositions, creating an interaction in which the bar appeared to push and rearrange the surrounding visual elements."
+            ]
+        },
+        {
+            "type": "gallery",
+            "rows": [
+                [
+                    {
+                        "src": "/images/bob/poster-concept.avif",
+                        "alt": "Poster with large circular bars above and below the tagline",
+                        "ratio": "1420 / 864",
+                        "mediaWidth": "31.9%",
+                        "caption": "Initial concept that shaped the final campaign communication. Bars as dominant visual elements, shifting and defining the composition."
+                    }
+                ],
+                [
+                    {
+                        "src": "/images/bob/poster-elevation.avif",
+                        "alt": "Green poster combining photography, scaled shapes and the tagline",
+                        "ratio": "705 / 964",
+                        "mediaWidth": "60.7%",
+                        "caption": "An application of multiple visual cues of elevation, combining progressive scaling, color shading, oversized brand signatures, pyramid-like information layouts, and a bar that shifts the tagline."
+                    },
+                    {
+                        "src": "/images/bob/conceptual-grids.avif",
+                        "alt": "Landscape layout with stepped pink blocks and the tagline",
+                        "ratio": "705 / 496",
+                        "caption": "Conceptual grids that first disrupt the visual flow, then guide the audience to the message."
+                    }
+                ]
+            ]
+        },
+        {
+            "type": "text",
+            "mark": "***",
+            "label": "Making the Idea Work",
+            "id": "idea",
+            "paragraphs": [
+                "The first version generated considerable interest from the client, but also raised an important concern: ensuring that the visual language could work consistently across all the media formats required for the campaign, beyond institutional materials.",
+                "This feedback led to a deeper investigation into the underlying concerns, seeking to understand which aspects of the proposal needed to evolve to make the visual language more flexible, while preserving the essential principles behind its original direction.",
+                "As part of this process, <em>color shading</em> was removed, giving way to more direct compositions with fewer excessive negative spaces. The color palette was narrowed down to cream and orange, with orange introduced as a new addition to the brand palette. The motion of the tagline was retained, now under the phrase “Raise the Bar”, while the abstract shapes were replaced by the products themselves, bringing the visual language closer to the brand’s product universe."
+            ]
+        },
+        {
+            "type": "gallery",
+            "rows": [
+                [
+                    {
+                        "src": "/images/bob/capa-bob-case2.mp4",
+                        "alt": "B.O.B products lined up on a reflective surface",
+                        "ratio": "3 / 2",
+                        "caption": "Some business priorities demand greater visibility. Design tokens were strategically applied to reinforce recognition and draw attention to key moments across the experience."
+                    }
+                ],
+                [
+                    {
+                        "src": "/images/bob/bob-case-ooh-horizontal.mp4",
+                        "alt": "Campaign on a horizontal screen above an escalator",
+                        "ratio": "3 / 2",
+                        "caption": "Some business priorities demand greater visibility. Design tokens were strategically applied to reinforce recognition and draw attention."
+                    },
+                    {
+                        "src": "/images/bob/ooh-indoor.avif",
+                        "alt": "Campaign on a vertical indoor display",
+                        "ratio": "437 / 583",
+                        "caption": "Some business priorities demand greater visibility. Design tokens were strategically applied to reinforce recognition and draw attention."
+                    }
+                ],
+                [
+                    {
+                        "src": "/images/bob/trio-014.avif",
+                        "alt": "Model wearing a cap embroidered with “eleva a barra”",
+                        "ratio": "3 / 4"
+                    },
+                    {
+                        "src": "/images/bob/lip-balm-lettering.mp4",
+                        "alt": "Scene from the campaign film",
+                        "ratio": "3 / 2",
+                        "caption": "Some business priorities demand greater visibility. Design tokens were strategically applied to reinforce recognition and draw attention."
+                    }
+                ]
+            ]
+        },
+        {
+            "type": "text",
+            "mark": "***",
+            "label": "Conclusion",
+            "id": "conclusion",
+            "paragraphs": [
+                "The process showed that raising the bar meant more than creating a new aesthetic for B.O.B. The real challenge was translating this ambition into a visual language that could expand the brand’s expression while preserving its recognizable codes and working consistently across different formats and contexts.",
+                "The result was a direction that balances personality and flexibility, bringing the brand’s message closer to its visual expression and establishing a more versatile foundation for the campaign."
+            ]
+        },
+        {
+            "type": "colophon",
+            "mark": "***",
+            "label": "Colophon",
+            "id": "colophon",
+            "groups": [
+                {
+                    "title": "Gole",
+                    "credits": [
+                        {
+                            "role": "Creative Direction",
+                            "names": [
+                                {
+                                    "name": "Gabriel Miranda"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Design",
+                            "names": [
+                                {
+                                    "name": "Caio Couto"
+                                },
+                                {
+                                    "name": "Gabriel Miranda"
+                                },
+                                {
+                                    "name": "Vinícius Queiróz",
+                                    "href": "/"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Motion Design",
+                            "names": [
+                                {
+                                    "name": "Caio Couto"
+                                },
+                                {
+                                    "name": "Rodrigo Tavares"
+                                },
+                                {
+                                    "name": "Vinícius Queiróz",
+                                    "href": "/"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Strategy",
+                            "names": [
+                                {
+                                    "name": "Gabriel Miranda"
+                                },
+                                {
+                                    "name": "Thamires Crepaldi"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Copywriting",
+                            "names": [
+                                {
+                                    "name": "Louis Vidovix"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "title": "Filming",
+                    "credits": [
+                        {
+                            "role": "Production",
+                            "names": [
+                                {
+                                    "name": "Central Content"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Direction",
+                            "names": [
+                                {
+                                    "name": "André Lion"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Executive Production",
+                            "names": [
+                                {
+                                    "name": "Leopoldo Caseiro"
+                                },
+                                {
+                                    "name": "Hwira Gibin"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Production Assistant",
+                            "names": [
+                                {
+                                    "name": "Fernanda Rios"
+                                },
+                                {
+                                    "name": "Carolina Matos"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Photography Direction",
+                            "names": [
+                                {
+                                    "name": "Caetano Salerno"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Art Direction",
+                            "names": [
+                                {
+                                    "name": "Giulia Barbero"
+                                },
+                                {
+                                    "name": "Amanda Obeid"
+                                },
+                                {
+                                    "name": "Miguel Pixies"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Photography",
+                            "names": [
+                                {
+                                    "name": "Tamara dos Santos"
+                                },
+                                {
+                                    "name": "Brenno Medeiros"
+                                },
+                                {
+                                    "name": "Romulo Lopes"
+                                },
+                                {
+                                    "name": "Isabelle Gantus"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Post-production",
+                            "names": [
+                                {
+                                    "name": "Squad FX"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Styling",
+                            "names": [
+                                {
+                                    "name": "André Braune"
+                                },
+                                {
+                                    "name": "Allan Gandhi"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "title": "Fonts",
+                    "credits": [
+                        {
+                            "role": "Primary typeface",
+                            "names": [
+                                {
+                                    "name": "Rebond Grotesque Bold by Extraset",
+                                    "href": "https://extraset.ch/"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Secondary typeface",
+                            "names": [
+                                {
+                                    "name": "Azeret Mono Regular by Displaay",
+                                    "href": "https://displaay.net/"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

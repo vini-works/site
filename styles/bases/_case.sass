@@ -1,0 +1,163 @@
+@use "../helpers/variables" as *
+
+// A imagem deixa espaço para o título do primeiro bloco aparecer na primeira tela:
+// respiro de cima + título (39px) + respiro de baixo
+$hero-rest: $section + 39px + $block
+
+.case__hero
+    position: relative
+    height: calc(100vh - #{$hero-rest})
+    height: calc(100svh - #{$hero-rest})
+    overflow: hidden
+    background-color: $surface
+
+    img, video
+        display: block
+        width: 100%
+        height: 100%
+        object-fit: cover
+
+.case__title
+    position: absolute
+    left: 0
+    bottom: 0
+    box-sizing: content-box
+    padding: 25px $gap
+    background-color: $primary-color
+
+.case__body
+    display: flex
+    flex-direction: column
+    align-items: center
+    padding: 0 $gap
+
+.case__section, .case__figure
+    width: 100%
+    max-width: $column
+
+// Espaçamento: seções seguidas usam só o respiro de baixo
+.case__section
+    display: flex
+    flex-direction: column
+    gap: $block
+    padding: 0 $gutter $section
+    border: $divider
+    border-width: 0 1px
+    scroll-margin-top: $block
+
+    &:first-child,
+    .case__figure + &,
+    .case__gallery + &
+        padding-top: $section
+        scroll-margin-top: 0
+
+    &:has(+ .case__figure),
+    &:has(+ .case__gallery)
+        padding-bottom: $block
+
+.case__section--colophon
+    padding-bottom: 0
+
+.case__heading
+    display: flex
+    flex-direction: column
+    gap: 12px
+    text-align: center
+
+.case__mark, .case__text
+    @include text-trim
+    font-family: $font-serif
+    font-size: 20px
+    line-height: 1.4
+    letter-spacing: -0.03em
+
+.case__text
+    text-align: justify
+
+    p + p
+        margin-top: 28px
+
+    em
+        font-style: italic
+
+    a
+        @include link
+
+        // engrossa sem mudar a largura, para o parágrafo justificado não se mover
+        &:hover, &:focus-visible
+            font-weight: inherit
+            -webkit-text-stroke: 0.5px currentColor
+
+.case__contents
+    border-bottom: $divider
+
+    li
+        padding: 16px 0
+        border-top: $divider
+
+    a
+        @include link
+
+.case__gallery
+    display: flex
+    flex-direction: column
+    gap: $gap
+    width: 100%
+
+    .media__caption
+        width: calc(50% - #{$gap * 0.5})
+
+.case__gallery__row
+    display: grid
+    grid-auto-flow: column
+    grid-auto-columns: 1fr
+    align-items: start
+    gap: $gap
+
+    .media:not(:only-child) .media__caption
+        width: 70%
+
+.colophon
+    display: grid
+    grid-template-columns: 1fr 1fr
+    gap: $block 41px
+
+.colophon__group
+    position: relative
+    display: flex
+    flex-direction: column
+    gap: 24px
+    padding: 0 $gutter 32px 0
+    border-bottom: $divider
+
+    // linha entre as duas colunas
+    &:nth-child(odd)::after
+        content: ''
+        position: absolute
+        top: 0
+        bottom: $gutter
+        right: -21px
+        border-left: $divider
+
+// a coluna acompanha a grade e fica estreita demais para duas listas de créditos
+@media screen and (max-width: 1023px)
+    .colophon
+        grid-template-columns: 1fr
+        gap: $block
+
+    .colophon__group:nth-child(odd)::after
+        content: none
+
+@media screen and (max-width: 727px)
+    .case__section, .case__figure
+        max-width: none
+
+    .case__text
+        text-align: left
+
+    .case__gallery .media__caption,
+    .case__gallery__row .media:not(:only-child) .media__caption
+        width: 100%
+
+    .case__gallery__row
+        grid-auto-flow: row

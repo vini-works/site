@@ -1,0 +1,20 @@
+[
+    {
+        "label": "Jeitto",
+        "src": "/images/home/jeitto-cutout.avif",
+        "alt": "Jeitto app home screen on a phone",
+        "ratio": "3 / 4",
+        "mediaWidth": "42.86%"
+    },
+    {
+        "label": "Estapar",
+        "ratio": "1 / 1"
+    },
+    {
+        "label": "B.O.B",
+        "href": "/bob/",
+        "src": "/images/bob/enzo.avif",
+        "alt": "Enzo Celulari arranging B.O.B solid bars on a table",
+        "ratio": "3 / 4"
+    }
+]

@@ -1,10 +1,20 @@
 (function() {
+  // O Safari já suaviza a rolagem com inércia própria; animar por cima dela engasga
+  if (navigator.vendor.startsWith("Apple")) return;
+
   let current = 0;
   let target = 0;
   let ease = 0.08;
   let isScrolling = false;
 
   function update() {
+    // algo rolou a página no meio da animação (âncora, teclado): a nova posição vale
+    if (Math.abs(window.scrollY - current) > 2) {
+      current = target = window.scrollY;
+      isScrolling = false;
+      return;
+    }
+
     current += (target - current) * ease;
     if (Math.abs(target - current) < 0.5) current = target;
     window.scrollTo(0, current);
@@ -31,4 +41,9 @@
       requestAnimationFrame(update);
     }
   }, { passive: false });
+
+  // acompanha âncoras, teclado e barra de rolagem, para a roda partir da posição real
+  window.addEventListener("scroll", () => {
+    if (!isScrolling) current = target = window.scrollY;
+  });
 })();

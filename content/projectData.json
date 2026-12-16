@@ -31,28 +31,36 @@
     },
     {
         "year": "2025",
-        "project": "Digital Learning Cost Calculator",
-        "type": "Product Design, Visual Design, Web Application",
-        "client": "Inter-American Development Bank",
-        "images": [
-            "/images/dlcc/dlcc-cover.avif",
-            "/images/dlcc/vid.mp4"
-        ],
-        "info": {
-            "Project Information": {
-                "block": "A simple-to-use yet reliable web application where policymakers can generate credible reports with initial cost estimates, powered by their country's pre-filled or manually inputted data and grounded in rigorously researched quality parameters. \n \n",
-                "block-": "The web application was built around four Design Principles aligned with the values of the Inter-American Development Bank and MegaEdu: Security First, Driven by Data, Friendly by Design, and Self-Explanatory. \n \n  The principles reflect a commitment to operating under the highest security standards, delivering content that is credible, clear, and up-to-date, offering an intuitive and welcoming experience that is always human and warm in tone, and ensuring full transparency through clear sources, reasoning, and explanations that make sense at a glance. \n \n The web application operates across 33 countries throughout Latin America and the Caribbean, with full support for three languages: Spanish, Portuguese, and English."
-            },
-            "credits": {
-                "block": "Design Lead \n Verena Pessim \n \n Product Design \n Vinícius Queiróz \n \n Coding \n Pedro Lima \n \n Project Manager \n Ana Luiza Prado \n \n Operations Director \n Thomaz Galvão \n \n Education Specialist \n Gabriela Gambi"
-            }
-        }
-    },
-    {
-        "year": "2025",
         "project": "Jeitto",
         "type": "App, Digital Design System, Product Concept",
-        "client": "Meiuca"
+        "client": "Meiuca",
+        "images": [
+            "/images/jeitto/jeito-app.gif"
+        ],
+        "info": {
+            "Project Information": [
+                {
+                    "topic": "Discovery",
+                    "content": "Jeitto approached us to define a unified visual direction for its app, rethinking the design system to strengthen the brand's identity, improve its perceived value, and ensure consistency across every touchpoint of the digital experience."
+                },
+                {
+                    "topic": "Design (Craft)",
+                    "content": ""
+                },
+                {
+                    "topic": "Conclusão",
+                    "content": ""
+                },
+                {
+                    "topic": "Critique",
+                    "content": ""
+                },
+                {
+                    "topic": "Teste de validação",
+                    "content": ""
+                }
+            ]
+        }
     },
     {
         "year": "2025",
@@ -116,7 +124,8 @@
     },
     {
         "year": "2024",
-        "project": "B.O.B aka Bars over bottles",
+        "project": "B.O.B",
+        "href": "/bob/",
         "type": "Campaign, Identity, Key Visual",
         "client": "estúdio gole",
         "images": [

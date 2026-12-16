@@ -1,296 +1,197 @@
-@use "sass:color"
 @use "../helpers/variables" as *
 
-.hero__banner
+// A barra é fixa; o respiro reserva o espaço dela no topo
+.site__header
+    padding-top: $nav-height
+
+// Nos cases, a barra fica sobre a imagem de abertura
+.site__header--overlay
+    padding-top: 0
+
+// Três das quatro colunas da lista de projetos
+.site__nav
     position: fixed
-    inset: 0
-    z-index: 1000
-    overflow: hidden
-    background-color: #c8c8c8
+    top: 0
+    left: $site-edge
+    z-index: 10
+    display: grid
+    // minmax(0): o e-mail não pode alargar a coluna dele e tirar as outras da grade
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+    gap: $gap
+    // largura e limite separados: min() dentro de calc() faz o Safari aplicar o zoom duas vezes
+    width: calc(75% + 2.5px)
+    max-width: $site-width * 0.75 + 2.5px
+    padding: 5px $gap
+    background-color: $bar
+    color: $primary-color
+    white-space: nowrap
+    // em janelas estreitas o e-mail encolhe para caber na coluna; a altura não muda
+    font-size: min(16px, 2vw)
+    line-height: $nav-height - 10px
 
-    .hero__slides
-        position: absolute
-        inset: 0
+    a
+        justify-self: start
+        text-decoration: underline
+        text-underline-position: from-font
 
-    .hero__slide
-        position: absolute
-        inset: 0
-        opacity: 0
-        transition: opacity 0.6s ease
+        &:hover, &:focus-visible
+            font-weight: 700
 
-        &.is-active
-            opacity: 1
+// Bloco próprio no canto da tela: bolinha cheia no escuro, vazia no claro
+.theme__toggle
+    position: fixed
+    top: 0
+    right: $site-edge
+    display: flex
+    align-items: center
+    height: $nav-height
+    padding: 0 $gap
+    background-color: $bar
+    color: $primary-color
+    cursor: pointer
 
-        img, video
-            width: 100%
-            height: 100%
-            object-fit: cover
-            object-position: center
-            display: block
-            border-radius: 0
+    // desenhada em CSS para ter o mesmo tamanho em qualquer sistema
+    &::before
+        content: ""
+        width: 11px
+        height: 11px
+        border: 1px solid
+        border-radius: 50%
+        background-color: currentColor
 
-    .hero__banner__info
-        position: absolute
-        top: 50%
-        left: 50%
-        transform: translate(-50%, -50%)
-        background-color: $primary-color
-        padding: 0 $spacing-xs
+[data-theme="light"] .theme__toggle::before
+    background-color: transparent
+
+// Blocos lado a lado; sem espaço na linha, cada um desce inteiro
+.site__banner
+    display: flex
+    flex-wrap: wrap
+    color: $ink
+
+    span
+        padding: 5px $gap
+        background-color: $banner
+
+    .site__banner__highlight
+        background-color: $banner-highlight
+        color: $paper
+
+// As mesmas três colunas dos destaques: foto, empresa e função
+.about__content
+    display: grid
+    grid-template-columns: repeat(3, 1fr)
+    grid-template-rows: auto auto 1fr
+    gap: $gap
+    // sem respiro embaixo: os destaques já começam com $gap
+    padding: $gap $gap 0
+
+    // nos cases, o painel começa sob a barra e termina antes da imagem de abertura
+    .site__header--overlay ~ .about &
+        padding: ($nav-height + $gap) $gap $gap
+
+.about__photo
+    grid-row: span 3
+    width: 100%
+    // acompanha a rolagem logo abaixo da barra, até o fim das listas
+    position: sticky
+    top: $nav-height + $gap
+    align-self: start
+
+.about__section
+    grid-column: 2 / -1
+
+    // somado ao vão da grade, dá $block entre as duas listas
+    & + &
+        margin-top: $block - $gap
+
+    // faixa cinza-escura nos dois temas; ela já separa, então o primeiro item fica sem linha
+    .label
+        padding: 5px
+        background-color: $banner-highlight
+        color: $paper
+
+    .label + .about__row
+        border-top: 0
+
+.about__row
+    display: grid
+    grid-template-columns: repeat(2, 1fr)
+    align-items: baseline
+    gap: $gap
+    padding: 6px 0
+    // linha só entre os itens
+    border-top: $divider
+
+    // quebra antes da borda da coluna, em linhas de tamanho parecido
+    p
+        max-width: 80%
+        text-wrap: balance
+
+    a
+        @include link
+
+// Seis faixas de 3px, centralizadas na primeira linha de texto
+.about__flag
+    align-self: start
+    width: 29px
+    height: 18px
+    margin: 2px 0
+    background: linear-gradient(#e40303 3px, #ff8c00 3px 6px, #ffed00 6px 9px, #008026 9px 12px, #004cff 12px 15px, #732982 15px)
+
+// Objeto JSON: só o cargo fica na cor principal; chaves, pontuação e período recuam
+.about__code
+    color: $text-medium
+    font-family: $font-mono
+    font-size: 13px
+    line-height: 21.6px
+    letter-spacing: 0
+
+// recuo de dois caracteres, como em um arquivo formatado
+.about__entry
+    padding-left: 2ch
+
+// a primeira chave é o cargo ou o curso
+.about__entry:nth-child(2) .about__value
+    color: $text-color
+
+// colunas menores: o código usa a largura toda, para cada chave caber em uma linha
+@media screen and (max-width: 1399px)
+    .about__row p
+        max-width: none
+
+@media screen and (max-width: 1119px)
+    .about__row
+        grid-template-columns: 1fr
+        gap: 0
+
+@media screen and (max-width: 727px)
+    .site__header:not(.site__header--overlay)
+        padding-top: $nav-height-mobile
+
+    .site__nav
         display: flex
         justify-content: space-between
-        align-items: baseline
-        max-width: 50%
-        width: 50%
+        width: 100%
+        max-width: none
+        line-height: inherit
+        // encolhe só abaixo de 375px, para tudo caber em uma linha
+        font-size: min(14px, 3.73vw)
 
-        .hero__banner__name
-            font-family: 'basier_square_monoregular'
-            font-size: $font-size
-            letter-spacing: 0.03em
-            text-transform: uppercase
-
-        .hero__banner__cta
-            background: none
-            border: none
-            cursor: pointer
-            padding: 0
-            color: inherit
-            font-family: 'basier_square_monoregular'
-            font-size: $font-size
-            letter-spacing: 0.03em
-            text-transform: uppercase
-            text-decoration: none
-
-.hero__section
-    position: relative
-
-    .bio__text, .empty__lines
-        background-color: transparent
-
-    .empty__lines
-        border-color: $border-color
-
-    .hero__tagline
-        opacity: 1
-
-    .hero__cta, .hero__about__panel, .hero__about__section__title, .hero__about__row
-        color: color.invert($primary-color)
-
-    .hero [data-lines]
-        grid-column: 2 / -1
-        margin-right: -$spacing
-
-    .hero__cta
-        background: none
-        border: none
-        cursor: pointer
-        padding: 0.15rem 0 $spacing-sm
-        grid-column: 2 / 4
-        font-family: 'basier_square_monoregular'
-        font-size: $font-size
-        letter-spacing: 0.03em
-        line-height: 150%
-        text-decoration: none
-        text-align: left
-        text-transform: uppercase
-
-    .hero__about__panel
-        grid-column: 2 / 4
-        max-height: 0
-        overflow: hidden
-        transition: max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1)
-
-    .hero__about__section
-        margin-top: 1rem
-
-    .hero__about__section__title
-        opacity: 0.4
-        margin-bottom: $spacing-sm
-
-    .hero__about__row
-        display: grid
-        grid-template-columns: 1fr 1fr 1fr
-        gap: 1rem
-        padding: 0.15rem 0
-
-.hero
-    padding: $spacing
-    padding-top: 0.15rem
-    padding-bottom: 5rem
-    display: grid
-    grid-template-columns: 2fr 3fr
-    column-gap: 1rem
-
-    .hero__tagline
-        grid-column: 2
-        align-self: start
-
-
-
-.bio__text
-    display: grid
-    grid-template-columns: 1fr 1fr 2fr 1fr
-    padding: $spacing-sm $spacing
-    gap: 1rem
-    background-color: $primary-color
-
-.hero__photo__wrapper
-    position: absolute
-    top: $spacing-sm
-    right: $spacing
-    height: calc(100% - $spacing-sm - $spacing)
-    cursor: pointer
-    overflow: hidden
-
-    .hero__photo
-        height: 100%
-        width: auto
-        display: block
-
-    .hero__photo__overlay
-        position: absolute
-        inset: 0
-        display: flex
-        align-items: center
-        justify-content: center
-        opacity: 0
-        transition: opacity 0.3s ease
-
-        span
-            color: #ffffff
-            text-transform: uppercase
-            letter-spacing: 0.03em
-            font-size: $font-size
-
-    &:hover .hero__photo__overlay
-        opacity: 1
-
-.hero__bio__panel
-    height: auto
-
-    .hero__bio__section
-        border-top: 1px dotted $border-color
-        padding: $spacing-sm $spacing 5rem
-        display: grid
-        grid-template-columns: 1fr 1fr 2fr 1fr
-        column-gap: 1rem
-        row-gap: $spacing-sm
-
-        p
-            display: block
-            overflow: hidden
-
-        .hero__about__section__title
-            grid-column: 2
-            opacity: 0.4
-
-        .hero__about__entry
-            grid-column: 3 / 5
-            display: grid
-            grid-template-columns: 2fr 1fr
-            column-gap: 1rem
-            padding: 0.15rem 0
-
-            & ~ .hero__about__entry
-                border-top: 1px dotted $border-color
-                padding-top: $spacing-sm
-
-        .hero__about__row
-            display: grid
-            grid-template-columns: 1fr 1fr
-            column-gap: 1rem
-            overflow: hidden
-            min-width: 0
-
-            p
-                min-width: 0
-                overflow: hidden
-
-        .hero__about__date
-            align-self: start
-            min-width: 0
-            overflow: hidden
-
-.info__text
-    display: grid
-    grid-template-columns: 2fr 3fr
-    padding: 0 $spacing $spacing-sm
-
-    .column__4
-        padding-top: $spacing
-        display: block
-
-    .toggle-container
-        padding-top: $spacing
-
-    .addicional
-        display: flex
-        flex-direction: column
-
-.ref__text
-    padding: 0 $spacing $spacing
-    display: grid
-    grid-template-columns: 1fr 1fr 3fr
-
-    p
-        grid-column-start: 3
-
-@media screen and (max-width: 1023px)
-    .hero__banner__info
-        width: calc(100% - #{$spacing} * 2)
-        max-width: calc(100% - #{$spacing} * 2)
-        left: $spacing
-        transform: translateY(-50%)
-
-    .bio__text
-        grid-template-columns: 1fr 1fr
-        padding: $spacing
-
-        p:nth-child(2)
-            grid-column: 1 / -1
-            grid-row: 2
-
-    .hero__photo__wrapper
-        position: relative
-        top: auto
-        right: auto
+    .theme__toggle
+        position: static
         height: auto
-        grid-column: 2
-        grid-row: 1
-        justify-self: end
+        margin: -5px (-$gap)
 
-        .hero__photo
-            width: 50px
-            height: auto
-            max-width: 50px
-
-    .hero
+    .about__content
         grid-template-columns: 1fr
-        padding-bottom: 2rem
 
-        .hero__tagline
-            grid-column: 1
+        .site__header--overlay ~ .about &
+            padding-top: $nav-height-mobile + $gap
 
-    .hero__bio__panel
-        .hero__bio__section
-            grid-template-columns: 1fr
+    .about__photo
+        grid-row: auto
+        position: static
+        max-width: 50%
 
-            .hero__about__section__title
-                grid-column: 1
-
-            .hero__about__entry
-                grid-column: 1
-
-@media screen and (min-width: 728px)
-    .bio__text, .info__text
-        grid-template-columns:  1fr 1fr 2fr 1fr
-
-    .hero
-        grid-template-columns: 1fr 1fr 2fr 1fr
-
-        .hero__tagline
-            grid-column: 3
-            grid-row: 1
-
-        .bio__text .hero__photo
-            grid-column: 4
-            justify-self: end
+    .about__section
+        grid-column: auto

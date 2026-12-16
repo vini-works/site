@@ -1,0 +1,38 @@
+// O escuro é o padrão; js/theme.js põe data-theme="light" quando a pessoa escolhe o claro
+
+:root
+    color-scheme: dark
+    --background: #000000
+    --bar: #ff0000
+    --text: #ffffff
+    --text-strong: rgba(255, 255, 255, 0.75)
+    --text-medium: rgba(255, 255, 255, 0.65)
+    --text-soft: rgba(255, 255, 255, 0.5)
+    --link: #ff0000
+    --disabled: #808080
+    --highlight: #0000ff
+    --name-text: #00ff00
+    --name-block: transparent
+    --border: #404040
+    --surface: #1a1a1a
+    --surface-home: #1a1a1a
+    --selection: #404040
+
+:root[data-theme="light"]
+    color-scheme: light
+    --background: #ffffff
+    --bar: #000000
+    --text: #000000
+    --text-strong: rgba(0, 0, 0, 0.7)
+    --text-medium: rgba(0, 0, 0, 0.6)
+    --text-soft: rgba(0, 0, 0, 0.4)
+    --link: #0000ff
+    --disabled: #999999
+    --highlight: #404040
+    // meu nome: verde no texto sobre fundo escuro, no bloco sobre fundo claro
+    --name-text: #000000
+    --name-block: #00ff00
+    --border: #cbcbcb
+    --surface: #f2f2f2
+    --surface-home: #f0f0f0
+    --selection: #000fff

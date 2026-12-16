@@ -1,13 +1,57 @@
-@use "sass:color"
+// Cores: os valores de cada tema ficam em _theme.sass
+$primary-color: var(--background)
+$bar: var(--bar)
+$text-color: var(--text)
+$text-strong: var(--text-strong)
+$text-medium: var(--text-medium)
+$text-soft: var(--text-soft)
+$link: var(--link)
+$disabled-link: var(--disabled)
+$border-color: var(--border)
+$surface: var(--surface)
+$surface-home: var(--surface-home)
+$selection: var(--selection)
+$highlight: var(--highlight)
 
-$primary-color: #000000
-$secondary-color: #171717
-$border-color: #1c1c1c
-$disabled-link: #2f2f2f
-$selection: color.invert(#fff000)
+// Cores iguais nos dois temas
+$ink: #000000
+$paper: #ffffff
+$banner: #00ffff
+$banner-highlight: #404040
+$own-name: #00ff00
 
-$font-size: 9px
+// Fontes
+$font-sans: 'ABC Areal', Arial, Helvetica, sans-serif
+$font-serif: 'Happy Times', Garamond, 'Times New Roman', serif
+$font-mono: 'basier_square_monoregular', monospace
 
+// Espaçamentos
+$gap: 10px
+$gutter: 20px
+$section: 140px
+$block: 64px
+// coluna central dos cases: as duas colunas do meio da grade, de linha a linha
+$column: calc(50% + 15px)
+$site-width: 1660px
+// distância entre a borda da janela e o site, para os elementos fixos
+$site-edge: max(0px, 50% - #{$site-width * 0.5})
+$nav-height: 31.6px
+$nav-height-mobile: 28.9px
+
+// Usado pelos partials antigos (_carousel, _loader)
+$secondary-color: #e8e8e8
 $spacing: 0.6rem
-$spacing-sm: 0.3rem
-$spacing-xs: 0.15rem
+
+$divider: 1px dashed $border-color
+
+// Remove a sobra acima das maiúsculas e abaixo da linha de base, como no Figma
+@mixin text-trim
+    text-box: trim-both cap alphabetic
+
+@mixin link
+    color: $link
+    text-decoration: underline
+    text-underline-position: from-font
+
+    &:hover, &:focus-visible
+        font-weight: 700

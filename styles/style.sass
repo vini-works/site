@@ -1,14 +1,13 @@
-@use "sass:color"
 @use './helpers/variables' as *
+@use './helpers/theme'
 @use './helpers/reset'
 
-@use './bases/navbar'
 @use './bases/header'
 @use './bases/text'
 @use './bases/grids'
-@use './bases/video'
-@use './bases/loader'
-@use './bases/carousel'
+@use './bases/accordion'
+@use './bases/media'
+@use './bases/case'
 
 *
   padding: 0
@@ -18,17 +17,32 @@
   border: 0
 
 body
+  position: relative
+  // a mesma conta da barra fixa, para as bordas coincidirem em qualquer zoom
+  margin: 0 $site-edge
   background-color: $primary-color
-  color: color.invert($primary-color)
-  font-family: 'basier_square_monoregular'
+  color: $text-color
+  font-family: $font-sans
+  font-size: 16px
+  line-height: 1.35
+  letter-spacing: -0.02em
   overflow-y: scroll
   min-height: 100vh
 
-body.hero-locked,
-html.hero-locked
-  overflow: hidden !important
-  overscroll-behavior: none
-  touch-action: none
+  // bordas só quando sobra espaço nas laterais; ficam por fora e não empurram o conteúdo
+  @media (min-width: #{$site-width + 2px})
+    &::before, &::after
+      content: ""
+      position: absolute
+      top: 0
+      bottom: 0
+      border-left: $divider
+
+    &::before
+      right: 100%
+
+    &::after
+      left: 100%
 
 @font-face
   font-family: 'basier_square_monoregular'
@@ -37,24 +51,35 @@ html.hero-locked
   font-style: normal
 
 @font-face
-  font-family: 'abc-diatype'
-  src: url('fonts/ABC Diatype Medium.woff2') format('woff2'), url('fonts/ABC Diatype Medium.woff') format('woff')
-  font-weight: 500
+  font-family: 'ABC Areal'
+  src: url('fonts/abc-areal-variable.woff2') format('woff2')
+  font-weight: 400 700
   font-style: normal
+  font-display: swap
 
+@font-face
+  font-family: 'Happy Times'
+  src: url('fonts/happy-times-regular.woff2') format('woff2')
+  font-weight: normal
+  font-style: normal
+  font-display: swap
 
-img, video
-  border-radius: 8px
-  
+@font-face
+  font-family: 'Happy Times'
+  src: url('fonts/happy-times-italic.woff2') format('woff2')
+  font-weight: normal
+  font-style: italic
+  font-display: swap
+
 ::-webkit-scrollbar
   display: none
   -ms-overflow-style: none // IE and Edge
   scrollbar-width: none // Firefox
 
 ::-moz-selection // Code for Firefox
-  color: $primary-color
+  color: $paper
   background: $selection
 
 ::selection, .highlight
-  color: $primary-color
+  color: $paper
   background: $selection

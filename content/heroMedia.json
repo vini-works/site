@@ -1,12 +1,17 @@
 [
     {
-        "type": "image",
-        "src": "images/bob/trio-012.avif",
-        "alt": ""
-    },
-     {
         "type": "video",
         "src": "images/bob/bob-case-ooh-horizontal.mp4",
+        "alt": ""
+    },
+    {
+        "type": "image",
+        "src": "images/centopeia/centopeia--hero.avif",
+        "alt": ""
+    },
+        {
+        "type": "image",
+        "src": "images/grupoplanta/grupoplanta2.gif",
         "alt": ""
     }
 ]

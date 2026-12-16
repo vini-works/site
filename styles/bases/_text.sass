@@ -1,29 +1,46 @@
-@use "sass:color"
 @use "../helpers/variables" as *
 
 a
-    color: color.invert($primary-color)
+    color: inherit
     text-decoration: none
 
-a:hover
-    color: $secondary-color
-    text-decoration: none
-
-p, a, figcaption, input
-    font-size: $font-size
+.label
+    font-family: $font-mono
+    font-size: 12px
+    line-height: 1
     letter-spacing: 0.03em
     text-transform: uppercase
-    margin-bottom: 0px
-    line-height: 150%
-    display: inline-block
 
-.credits__title
-    opacity: 0.4
+.display__title, .case__title
+    @include text-trim
+    font-size: clamp(64px, 10vw, 144px)
+    font-weight: 700
+    line-height: 1
+    letter-spacing: -0.05em
 
-.no__link
-    color: $disabled_link !important
-    cursor: default
+.credit
+    display: flex
+    flex-direction: column
+    gap: 8px
+    font-size: 14px
 
-.no__link:hover
-    color: $disabled_link
-    cursor: default
+.credit__role
+    @include text-trim
+    color: $text-medium
+
+.credit__names
+    color: $disabled-link
+
+    a
+        @include link
+
+.own__name, .credit__names .own__name
+    color: var(--name-text)
+    background-color: var(--name-block)
+
+// na barra do topo é um bloco inteiro: a margem negativa cobre o respiro da barra
+.site__nav .own__name
+    margin: -5px (-$gap)
+    padding: 5px $gap
+    color: $ink
+    background-color: $own-name
