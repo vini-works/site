@@ -1,16 +1,12 @@
 @use "../helpers/variables" as *
 
-// A imagem ocupa a tela inteira, além da largura máxima do site
+// A imagem ocupa a altura da tela e a largura do site
 .case__hero
     position: relative
     // cobre as bordas laterais do site
     z-index: 1
-    // dividido pelo zoom, que também escala vw e vh
-    width: calc(100vw / var(--zoom, 1))
-    height: calc(100vh / var(--zoom, 1))
-    height: calc(100svh / var(--zoom, 1))
-    margin-left: calc(50% - 50vw / var(--zoom, 1))
-    overflow: hidden
+    height: 100vh
+    height: 100svh
     background-color: $surface
 
     img, video
@@ -19,33 +15,100 @@
         height: 100%
         object-fit: cover
 
-.case__title
+// Título à esquerda e seta à direita, no pé da imagem; se não couberem na mesma linha, a seta sobe para cima do título
+.case__foot
     position: absolute
-    // alinhado ao corpo do site, não à imagem
-    left: $site-edge
+    right: 0
     bottom: 0
+    left: 0
+    display: flex
+    flex-wrap: wrap-reverse
+    justify-content: space-between
+
+    // a seta vai para a margem, e cada um se posiciona pela imagem
+    @media screen and (min-width: $wide)
+        display: contents
+
+.case__title
     box-sizing: content-box
     padding: 25px $gap
     background-color: $primary-color
+
+    @media screen and (min-width: $wide)
+        position: absolute
+        left: 0
+        bottom: 0
+
+// Seta que leva ao começo do texto, na linha do título. Sobre a imagem, tem o mesmo bloco de fundo que ele
+.case__scroll
+    margin-left: auto
+
+    a
+        // tamanho e peso dos títulos (_text.sass)
+        @include link
+        display: block
+        padding: 25px $gap
+        letter-spacing: 0
+        text-decoration: none
+
+        &:not(:hover, :focus-visible)
+            background-color: $primary-color
+            color: $text-color
+
+    // Na margem direita, fora do site, quando ela a comporta (como os números, .title__index)
+    @media screen and (min-width: $wide)
+        // trilho até o ponto em que surge o primeiro número (--index-top, de titleIndex.js): a seta
+        // fica parada no pé da janela e, no fim dele, sobe com a página
+        display: flex
+        flex-direction: column
+        justify-content: flex-end
+        position: absolute
+        top: 0
+        // encosta na borda direita da janela
+        right: calc(50% - 50vw)
+        height: var(--index-top, 100svh)
+
+        a
+            position: sticky
+            bottom: 0
 
 .case__body
     display: flex
     flex-direction: column
     align-items: center
+    position: relative
+    isolation: isolate
     padding: 0 $gap
+    // entre texto e imagem: 96px, e 64px no celular
+    --media-space: 6rem
+
+    // as duas linhas da coluna, contínuas do começo ao fim, menos entre imagens empilhadas; imagens e legendas passam por cima
+    &::before
+        content: ""
+        position: absolute
+        z-index: -1
+        inset: 0 $gap
+        // igual a $column; aqui o % inclui os dois respiros de $gap
+        max-width: calc(50% + 15px - #{$gap})
+        margin: 0 auto
+        border: $divider
+        border-width: 0 1px
+        // somem aos poucos no fim do case
+        -webkit-mask-image: linear-gradient(to top, transparent, #000 10rem)
+        mask-image: linear-gradient(to top, transparent, #000 10rem)
 
 .case__section, .case__figure
     width: 100%
     max-width: $column
 
-// Espaçamento: seções seguidas usam só o respiro de baixo
+// Espaçamento: 60px (40px no celular) ligam o título ao texto, --media-space liga texto e imagem, e $section
+// marca assunto novo. Seções seguidas usam só o respiro de baixo
 .case__section
     display: flex
     flex-direction: column
-    gap: $block
-    padding: 0 $gutter $section
-    border: $divider
-    border-width: 0 1px
+    gap: 3.75rem
+    // 1px a mais, o lugar da linha da coluna
+    padding: 0 ($gutter + 1px) $section
     scroll-margin-top: $block
 
     &:first-child,
@@ -54,27 +117,58 @@
         padding-top: $section
         scroll-margin-top: 0
 
+    // depois da capa não há outro assunto a separar
+    &:first-child
+        padding-top: var(--media-space)
+
+    // sem título, o texto continua o assunto da imagem de cima
+    .case__figure + &:not(:has(.case__heading)),
+    .case__gallery + &:not(:has(.case__heading))
+        padding-top: var(--media-space)
+
     &:has(+ .case__figure),
     &:has(+ .case__gallery)
-        padding-bottom: $block
+        padding-bottom: var(--media-space)
 
 .case__section--colophon
-    padding-bottom: 0
+    padding-bottom: 2rem
+    // as duas colunas dependem da largura da seção, não da janela
+    container-type: inline-size
 
+// Abertura de seção: a linha marca onde a anterior termina, e o número é o do sumário.
+// As colunas das pontas têm a mesma largura, para o título ficar no centro
 .case__heading
-    display: flex
-    flex-direction: column
-    gap: 12px
-    text-align: center
+    display: grid
+    grid-template-columns: 2rem minmax(0, 1fr) 2rem
+    // de uma linha da coluna à outra
+    margin: 0 #{-$gutter}
+    padding: 20px $gutter 0
+    border-top: $divider
+    color: $text-medium
 
-.case__mark, .case__text
+    h2
+        grid-column: 2
+        grid-row: 1
+        line-height: 1.4
+        text-align: center
+        text-wrap: balance
+
+    span
+        line-height: 1.4
+
+    // a primeira vem logo depois da abertura do case: não há o que separar
+    .case__section:first-child > &
+        padding-top: 0
+        border-top: 0
+
+.case__text
+    // linhas de até 560px (cerca de 70 letras); em colunas mais estreitas, o respiro some sozinho
     @include text-trim
+    padding: 0 max(0px, (100% - 35rem) / 2)
     font-family: $font-serif
     font-size: 20px
     line-height: 1.4
     letter-spacing: -0.03em
-
-.case__text
     text-align: justify
 
     p + p
@@ -86,20 +180,114 @@
     a
         @include link
 
-        // engrossa sem mudar a largura, para o parágrafo justificado não se mover
-        &:hover, &:focus-visible
-            font-weight: inherit
-            -webkit-text-stroke: 0.5px currentColor
+// Números em tabela: uma faixa por item, com linhas de uma borda à outra da coluna. O número começa na borda
+// do texto e a descrição, no meio. As faixas têm a mesma altura: o título fica dentro do respiro da primeira,
+// e a última não soma espaço no fim da seção
+.case__section:has(> .case__stats)
+    position: relative
+    padding-bottom: 0
 
-.case__contents
-    border-bottom: $divider
+    .case__heading
+        position: absolute
+        top: 0
+        // 1px é o lugar da linha da coluna
+        left: 1px
+        right: 1px
+        margin: 0
+
+.case__stats
+    margin: 0 #{-$gutter}
+    // a letra da descrição e as colunas dependem desta largura, não da janela
+    container-type: inline-size
 
     li
-        padding: 16px 0
+        display: grid
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+        // a descrição no meio da altura do número
+        align-items: center
+        gap: $gutter
+        // a mesma largura do texto
+        padding: var(--media-space) max(#{$gutter}, (100% - 35rem) / 2)
         border-top: $divider
+
+        // a linha da primeira é a do título
+        &:first-child
+            border-top-color: transparent
+
+        font-family: $font-serif
+        font-size: 20px
+        letter-spacing: -0.03em
+
+        // 12.8em é a largura que mantém a descrição em duas linhas; a letra encolhe para sobrar lugar ao número
+        @container (max-width: 42rem)
+            grid-template-columns: minmax(0, 1fr) 12.8em
+            column-gap: 0
+            font-size: min(20px, 3.9cqi)
+
+    p:not(.case__stats__value)
+        @include text-trim
+        line-height: 1.4
+        text-wrap: balance
+        // \n no JSON quebra a linha
+        white-space: pre-line
+
+// o tamanho é o dos títulos (_text.sass), na serifa das descrições, que só tem um peso
+.case__stats__value
+    position: relative
+    font-weight: 400
+    justify-self: start
+
+    // no alto do número e fora da conta da largura
+    sup
+        @include text-trim
+        position: absolute
+        top: 0
+        left: 100%
+        margin-left: 0.12em
+        font-size: 0.5em
+
+// Sumário em texto corrido, na letra da apresentação do About: os nomes seguem na mesma frase,
+// separados só pelo número. O título, com a linha, é o das outras seções
+.case__section--contents
+    padding-bottom: var(--media-space)
+
+.case__section:has(+ .case__section--contents)
+    padding-bottom: var(--media-space)
+
+.case__contents
+    // a mesma largura do texto
+    padding: 0 max(0px, (100% - 35rem) / 2)
+    font-size: clamp(1.75rem, 2.2vw, 2.25rem)
+    line-height: 1.35
+    letter-spacing: -0.04em
+    // as linhas enchem a largura, com hífen onde a palavra não couber; a última fica no centro
+    text-align: justify
+    text-align-last: center
+    -webkit-hyphens: auto
+    hyphens: auto
+
+    li
+        display: inline
+
+        &:not(:last-child)
+            margin-right: 0.6em
+
+    .label
+        // na altura das maiúsculas, sem aumentar a linha
+        position: relative
+        top: -1.1em
+        margin-right: 0.4em
+        line-height: 0
+        color: $text-medium
 
     a
         @include link
+        text-decoration-thickness: 0.05em
+
+// entre uma imagem e outra, o fundo cobre as linhas da coluna, inclusive no vão de $gap
+@mixin cover-lines
+    background-color: $primary-color
+    box-shadow: 0 $gap $primary-color
 
 .case__gallery
     display: flex
@@ -117,42 +305,104 @@
     align-items: start
     gap: $gap
 
+    &:not(:last-child)
+        @include cover-lines
+
     .media:not(:only-child) .media__caption
         width: 70%
 
-.colophon
-    display: grid
-    grid-template-columns: 1fr 1fr
-    gap: $block 41px
+// no celular, as imagens ficam empilhadas e não há colunas a dividir
+@media screen and (min-width: 728px)
+    .media--columns
+        grid-column: span var(--columns)
 
-.colophon__group
-    position: relative
+    // mídias em uma linha da grade e legendas na outra: é a mídia que encosta na base, e a legenda fica abaixo
+    .case__gallery__row:has(> .media--bottom)
+        grid-template-rows: auto auto
+        row-gap: 0
+
+        .media
+            display: grid
+            grid-row: span 2
+            grid-template-columns: minmax(0, 1fr)
+            grid-template-rows: subgrid
+            justify-items: start
+
+        .media--bottom .media__frame
+            align-self: end
+
+// Créditos de filme: em cada grupo, funções à direita e nomes à esquerda do eixo central
+.colophon
     display: flex
     flex-direction: column
-    gap: 24px
-    padding: 0 $gutter 32px 0
-    border-bottom: $divider
+    gap: $block
 
-    // linha entre as duas colunas
-    &:nth-child(odd)::after
-        content: ''
-        position: absolute
-        top: 0
-        bottom: $gutter
-        right: -21px
-        border-left: $divider
+.colophon__group
+    display: flex
+    flex-direction: column
+    gap: 14px
 
-// a coluna acompanha a grade e fica estreita demais para duas listas de créditos
-@media screen and (max-width: 1023px)
-    .colophon
+    .credit
+        display: grid
+        grid-template-columns: 1fr 1fr
+        gap: $gutter
+        font-size: 16px
+        line-height: 1.35
+
+    .credit__role
+        // sem o corte do topo da letra, para alinhar com a primeira linha dos nomes
+        text-box: normal
+        text-align: right
+
+    // um nome por linha
+    .credit__names
+        white-space: pre-line
+        color: $text-medium
+
+// função em cima, nome embaixo
+.colophon__group--single
+    gap: 20px
+
+    .credit
         grid-template-columns: 1fr
-        gap: $block
+        gap: 2px
 
-    .colophon__group:nth-child(odd)::after
-        content: none
+    .credit__role, .credit__names
+        text-align: center
+        text-wrap: balance
+
+// Dois grupos por linha. Os de um nome por função, como as fontes, ficam no centro da seção,
+// e também o grupo que ficaria sozinho na linha
+@container (min-width: 42rem)
+    .colophon
+        display: grid
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+        gap: $block $gutter
+
+    .colophon__group .credit
+        column-gap: 14px
+
+    .colophon__group--single,
+    .colophon__group:nth-child(odd):last-child,
+    .colophon__group:nth-child(odd):has(+ .colophon__group--single)
+        grid-column: span 2
 
 @media screen and (max-width: 727px)
-    .case__section, .case__figure
+    .case__body
+        --media-space: 4rem
+
+    // poucas palavras por linha: justificar abriria buracos. Cada nome fica inteiro, no centro
+    .case__contents
+        text-align: center
+
+        li, li:not(:last-child)
+            display: inline-block
+            margin: 0 0.2em
+
+    .case__section
+        gap: 2.5rem
+
+    .case__section, .case__figure, .case__body::before
         max-width: none
 
     // coluna estreita: a hifenização evita buracos no texto justificado
@@ -166,3 +416,6 @@
 
     .case__gallery__row
         grid-auto-flow: row
+
+        .media:not(:last-child)
+            @include cover-lines

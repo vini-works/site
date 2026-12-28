@@ -11,12 +11,60 @@ a
     letter-spacing: 0.03em
     text-transform: uppercase
 
-.display__title, .case__title
+.display__title, .case__title, .case__stats__value, .case__scroll a
     @include text-trim
-    font-size: clamp(64px, 10vw, 144px)
-    font-weight: 700
+    // de 64 a 96px; em telas estreitas encolhe para GrupoPlanta, a palavra mais longa (5.45 vezes a letra), caber
+    font-size: min(clamp(4rem, 10vw, #{$title-size}), (100vw - #{$gap * 2}) / 5.5)
+    font-weight: 600
     line-height: 1
     letter-spacing: -0.05em
+
+// Números dos títulos da home e das seções dos cases (titleIndex.js): na margem esquerda, só quando ela comporta o número
+.title__index
+    display: none
+
+@media screen and (min-width: $wide)
+    .title__index
+        // o tamanho do título; em janelas baixas, encolhe para a pilha inteira caber na altura
+        --size: min(#{$title-size}, (100vh / var(--count) - #{$gap * 2}) / 0.716)
+        // altura de cada número: maiúscula mais o respiro
+        --step: calc(var(--size) * 0.716 + #{$gap * 2})
+        // termina no último número: quando ele chega ao seu lugar no alto, a pilha inteira sobe com a página
+        position: absolute
+        top: 0
+        // da borda esquerda da janela
+        left: calc(50% - 50vw)
+        display: flex
+        flex-direction: column
+        // o número mais largo define a largura de todos
+        align-items: stretch
+        font-size: var(--size)
+        font-weight: 600
+        line-height: 1
+        // sem o aperto dos títulos, que sobraria à direita e tiraria o número do centro
+        letter-spacing: 0
+
+        span
+            flex: none
+
+        a
+            @include text-trim
+            @include link
+            // na cor do título até ser visitado; com o cursor (ou o foco) em cima, inverte como os outros links
+            &:link:not(:hover, :focus-visible)
+                color: $text-color
+            position: sticky
+            // empilhados na borda: os anteriores em cima, os seguintes embaixo
+            top: calc(var(--position) * var(--step))
+            bottom: calc((var(--count) - 1 - var(--position)) * var(--step))
+            // guarda o lugar dos anteriores, para não subir por cima deles
+            margin-top: calc(var(--position) * var(--step))
+            // e o dos seguintes, para a pilha se soltar inteira, sem um subir por cima do outro
+            margin-bottom: calc((var(--count) - 1 - var(--position)) * var(--step))
+            flex: none
+            padding: $gap
+            text-align: center
+            text-decoration: none
 
 .credit
     display: flex
@@ -34,13 +82,12 @@ a
     a
         @include link
 
-.own__name, .credit__names .own__name
-    color: var(--name-text)
-    background-color: var(--name-block)
+// Meu nome: sempre um link de cor própria (verde no escuro, vermelho no claro), na barra, nos textos e nos créditos.
+// O a.own__name repetido vence as regras de link de cada bloco
+a.own__name.own__name.own__name
+    // leva à home, que já foi visitada: a cor não muda
+    @include link($own-name, $own-name-text, $own-name)
 
-// na barra do topo é um bloco inteiro: a margem negativa cobre o respiro da barra
+// no celular, a área do link ocupa o espaço que sobra na barra
 .site__nav .own__name
-    margin: -5px (-$gap)
-    padding: 5px $gap
-    color: $ink
-    background-color: $own-name
+    flex-grow: 1

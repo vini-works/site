@@ -1,22 +1,30 @@
+// Duas cores de destaque, vermelho e azul, nos links e no meu nome nos créditos;
+// sobre vermelho o texto é preto, sobre azul é branco. O link apontado
+// ganha a própria cor no fundo; linha sem link fica só em cinza (--highlight). A barra e a
+// gaveta About têm a mesma cor (--bar), cinza-escura no escuro e cinza-clara no claro
 // O escuro é o padrão; js/theme.js põe data-theme="light" quando a pessoa escolhe o claro
 
 :root
     color-scheme: dark
     --background: #000000
-    --bar: #ff0000
-    --bar-text: #000000
-    --banner: #0000ff
-    --banner-text: #ffffff
+    --bar: #1a1a1a
+    --bar-text: #ffffff
+    // linhas sobre a cor da barra, na gaveta About
+    --bar-border: #2e2e2e
+    // véu sobre a página, com a gaveta aberta
+    --veil: rgba(0, 0, 0, 0.6)
+    // só no meu nome; o segundo é o texto por cima
+    --own-name: #00ff00
+    --own-name-text: #000000
     --text: #ffffff
     --text-strong: rgba(255, 255, 255, 0.75)
     --text-medium: rgba(255, 255, 255, 0.65)
     --text-soft: rgba(255, 255, 255, 0.5)
     --link: #ff0000
+    --link-visited: #ff00ff
+    --link-text: #000000
     --disabled: #808080
-    --highlight: #0000ff
-    --name: #00ff00
-    --name-text: var(--name)
-    --name-block: transparent
+    --highlight: #1a1a1a
     --border: #1a1a1a
     --surface: #1a1a1a
     --surface-home: #1a1a1a
@@ -25,22 +33,23 @@
 :root[data-theme="light"]
     color-scheme: light
     --background: #ffffff
-    --bar: #ffff00
-    --bar-text: #0000ff
-    --banner: #00ffff
-    --banner-text: #000000
+    --bar: #f0f0f0
+    --bar-text: #000000
+    --bar-border: #e3e3e3
+    --veil: rgba(0, 0, 0, 0.35)
+    // vermelho: no claro os links são azuis, e o verde do escuro não se lê
+    --own-name: #ff0000
+    --own-name-text: #000000
     --text: #000000
     --text-strong: rgba(0, 0, 0, 0.7)
     --text-medium: rgba(0, 0, 0, 0.6)
     --text-soft: rgba(0, 0, 0, 0.4)
     --link: #0000ff
+    --link-visited: #9900cc
+    --link-text: #ffffff
     --disabled: #999999
-    --highlight: #ffff00
-    // meu nome: verde no texto do tema escuro, rosa no bloco do tema claro
-    --name: #ff00ff
-    --name-text: #000000
-    --name-block: var(--name)
-    --border: #e5e5e5
-    --surface: #f2f2f2
+    --highlight: #f5f5f5
+    --border: #f0f0f0
+    --surface: #f0f0f0
     --surface-home: #f0f0f0
-    --selection: #000fff
+    --selection: #0000ff

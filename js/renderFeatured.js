@@ -11,16 +11,17 @@ export function renderFeatured(items, container) {
         label.classList.add('featured__label');
         label.textContent = item.label;
 
+        // a mídia fica sempre dentro de um bloco próprio, com ou sem link: é ele que define o espaço dela
+        const frame = card.querySelector('.media__frame');
+        const wrapper = document.createElement(item.href ? 'a' : 'div');
+        frame.replaceWith(wrapper);
+        wrapper.appendChild(frame);
+
         if (item.href) {
             label.href = item.href;
-
-            const frame = card.querySelector('.media__frame');
-            const link = document.createElement('a');
-            link.href = item.href;
-            link.tabIndex = -1;
-            link.setAttribute('aria-hidden', 'true');
-            frame.replaceWith(link);
-            link.appendChild(frame);
+            wrapper.href = item.href;
+            wrapper.tabIndex = -1;
+            wrapper.setAttribute('aria-hidden', 'true');
         }
 
         card.appendChild(label);

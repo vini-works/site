@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrupoPlanta | Vinícius Queiróz</title>
+  <link rel="icon" type="image/png" sizes="180x180" href="/images/favicon/pencil.png" />
+  <link rel="apple-touch-icon" href="/images/favicon/pencil.png" />
+
+  <meta name="description" content="Visual identity and website for GrupoPlanta, a group specialized in the 100% plant-based food industry.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GrupoPlanta | Vinícius Queiróz">
+  <meta name="twitter:description" content="Visual identity and website for GrupoPlanta, a group specialized in the 100% plant-based food industry.">
+  <meta name="twitter:image" content="https://vinicius-queiroz.work/images/ogp/ogp-grupoplanta.jpg">
+
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="GrupoPlanta | Vinícius Queiróz">
+  <meta property="og:description" content="Visual identity and website for GrupoPlanta, a group specialized in the 100% plant-based food industry.">
+  <meta property="og:url" content="https://vinicius-queiroz.work/grupoplanta/">
+  <meta property="og:image" content="https://vinicius-queiroz.work/images/ogp/ogp-grupoplanta.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- fundo escuro já antes do CSS, para não piscar branco -->
+  <meta name="color-scheme" content="dark" />
+  <script src="/js/theme.js"></script>
+
+  <!-- a fonte da barra chega antes do texto, para ele não piscar ao trocar de página -->
+  <link rel="preload" href="/styles/fonts/abc-areal-variable.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Sass Compilado -->
+  <link rel="stylesheet" id="themeStylesheetLink" href="/styles/style.css" />
+</head>
+
+<body>
+  <header class="site__header site__header--overlay">
+    <nav class="site__nav">
+      <a class="own__name" href="/">Vinícius Queiróz</a>
+      <a class="about__toggle" href="#about" aria-expanded="false" aria-controls="about">About</a>
+      <a href="mailto:mail@vinicius-queiroz.work">mail@vinicius-queiroz.work</a>
+      <button class="theme__toggle" type="button" aria-label="Switch between light and dark mode"></button>
+    </nav>
+  </header>
+
+  <main id="case__container" data-case="grupoplanta"></main>
+
+  <section class="extra__cases" id="index">
+    <h2 class="display__title">Index</h2>
+    <div class="project__table" id="project__container"></div>
+  </section>
+
+  <script type="module" src="/js/case.js"></script>
+  <script src="/js/scroll.js"></script>
+</body>
+
+</html>

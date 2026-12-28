@@ -1,6 +1,7 @@
 import { initAbout } from './about.js';
 import { renderCase } from './renderCase.js';
 import { renderProjects } from './renderProjects.js';
+import { initTitleIndex } from './titleIndex.js';
 
 initAbout();
 
@@ -16,6 +17,7 @@ renderProjects(projectsData, document.getElementById('project__container'), {
     meta: 'type',
     current: caseData.project
 });
+initTitleIndex();
 
 // as seções só existem depois do render, então a âncora da URL é resolvida aqui
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

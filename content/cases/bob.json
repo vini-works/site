@@ -9,7 +9,6 @@
     "blocks": [
         {
             "type": "text",
-            "mark": "*",
             "label": "Project brief",
             "paragraphs": [
                 "B.O.B. set out to develop a brand campaign to increase brand awareness, strengthen its competitive positioning, and drive sales, reaching both higher-income audiences and new markets."
@@ -17,12 +16,10 @@
         },
         {
             "type": "contents",
-            "mark": "**",
             "label": "The big picture"
         },
         {
             "type": "text",
-            "mark": "***",
             "label": "The Ambition to Elevate",
             "id": "ambition",
             "paragraphs": [
@@ -31,7 +28,6 @@
         },
         {
             "type": "text",
-            "mark": "***",
             "label": "Pushing the Visual Bar",
             "id": "visual-bar",
             "paragraphs": [
@@ -73,12 +69,10 @@
                     {
                         "src": "/images/bob/poster-concept.avif",
                         "alt": "Poster with large circular bars above and below the tagline",
-                        "ratio": "1420 / 864",
-                        "mediaWidth": "31.9%",
+                        "ratio": "705 / 964",
+                        "mediaWidth": "60.7%",
                         "caption": "Initial concept that shaped the final campaign communication. Bars as dominant visual elements, shifting and defining the composition."
-                    }
-                ],
-                [
+                    },
                     {
                         "src": "/images/bob/poster-elevation.avif",
                         "alt": "Green poster combining photography, scaled shapes and the tagline",
@@ -89,7 +83,8 @@
                     {
                         "src": "/images/bob/conceptual-grids.avif",
                         "alt": "Landscape layout with stepped pink blocks and the tagline",
-                        "ratio": "705 / 496",
+                        "ratio": "1 / 1",
+                        "mediaWidth": "86%",
                         "caption": "Conceptual grids that first disrupt the visual flow, then guide the audience to the message."
                     }
                 ]
@@ -97,7 +92,6 @@
         },
         {
             "type": "text",
-            "mark": "***",
             "label": "Making the Idea Work",
             "id": "idea",
             "paragraphs": [
@@ -111,10 +105,16 @@
             "rows": [
                 [
                     {
-                        "src": "/images/bob/capa-bob-case2.mp4",
-                        "alt": "B.O.B products lined up on a reflective surface",
+                        "src": "/images/bob/trio-012.avif",
+                        "alt": "Enzo Celulari holding an orange B.O.B bar",
+                        "ratio": "3 / 4"
+                    },
+                    {
+                        "src": "/images/bob/lip-balm-lettering.mp4",
+                        "alt": "Scene from the campaign film",
                         "ratio": "3 / 2",
-                        "caption": "Some business priorities demand greater visibility. Design tokens were strategically applied to reinforce recognition and draw attention to key moments across the experience."
+                        "columns": 3,
+                        "caption": "Some business priorities demand greater visibility. Design tokens were strategically applied to reinforce recognition and draw attention."
                     }
                 ],
                 [
@@ -122,13 +122,13 @@
                         "src": "/images/bob/bob-case-ooh-horizontal.mp4",
                         "alt": "Campaign on a horizontal screen above an escalator",
                         "ratio": "3 / 2",
+                        "align": "bottom",
                         "caption": "Some business priorities demand greater visibility. Design tokens were strategically applied to reinforce recognition and draw attention."
                     },
                     {
                         "src": "/images/bob/ooh-indoor.avif",
                         "alt": "Campaign on a vertical indoor display",
-                        "ratio": "437 / 583",
-                        "caption": "Some business priorities demand greater visibility. Design tokens were strategically applied to reinforce recognition and draw attention."
+                        "ratio": "437 / 583"
                     }
                 ],
                 [
@@ -138,17 +138,16 @@
                         "ratio": "3 / 4"
                     },
                     {
-                        "src": "/images/bob/lip-balm-lettering.mp4",
-                        "alt": "Scene from the campaign film",
+                        "src": "/images/bob/capa-bob-case2.mp4",
+                        "alt": "B.O.B products lined up on a reflective surface",
                         "ratio": "3 / 2",
-                        "caption": "Some business priorities demand greater visibility. Design tokens were strategically applied to reinforce recognition and draw attention."
+                        "caption": "Some business priorities demand greater visibility. Design tokens were strategically applied to reinforce recognition and draw attention to key moments across the experience."
                     }
                 ]
             ]
         },
         {
             "type": "text",
-            "mark": "***",
             "label": "Conclusion",
             "id": "conclusion",
             "paragraphs": [
@@ -158,18 +157,26 @@
         },
         {
             "type": "colophon",
-            "mark": "***",
             "label": "Colophon",
             "id": "colophon",
             "groups": [
                 {
-                    "title": "Gole",
                     "credits": [
+                        {
+                            "role": "Studio",
+                            "names": [
+                                {
+                                    "name": "Gole",
+                                    "href": "https://www.estudiogole.com/"
+                                }
+                            ]
+                        },
                         {
                             "role": "Creative Direction",
                             "names": [
                                 {
-                                    "name": "Gabriel Miranda"
+                                    "name": "Gabriel Miranda",
+                                    "href": "https://www.linkedin.com/in/gabrielmirandak/"
                                 }
                             ]
                         },
@@ -180,7 +187,8 @@
                                     "name": "Caio Couto"
                                 },
                                 {
-                                    "name": "Gabriel Miranda"
+                                    "name": "Gabriel Miranda",
+                                    "href": "https://www.linkedin.com/in/gabrielmirandak/"
                                 },
                                 {
                                     "name": "Vinícius Queiróz",
@@ -207,7 +215,8 @@
                             "role": "Strategy",
                             "names": [
                                 {
-                                    "name": "Gabriel Miranda"
+                                    "name": "Gabriel Miranda",
+                                    "href": "https://www.linkedin.com/in/gabrielmirandak/"
                                 },
                                 {
                                     "name": "Thamires Crepaldi"
@@ -225,13 +234,13 @@
                     ]
                 },
                 {
-                    "title": "Filming",
                     "credits": [
                         {
-                            "role": "Production",
+                            "role": "Film Production",
                             "names": [
                                 {
-                                    "name": "Central Content"
+                                    "name": "Central Content",
+                                    "href": "https://www.centralcontent.co/"
                                 }
                             ]
                         },
@@ -239,7 +248,8 @@
                             "role": "Direction",
                             "names": [
                                 {
-                                    "name": "André Lion"
+                                    "name": "André Lion",
+                                    "href": "https://www.centralcontent.co/director/andr%C3%A9-lion/"
                                 }
                             ]
                         },
@@ -269,7 +279,8 @@
                             "role": "Photography Direction",
                             "names": [
                                 {
-                                    "name": "Caetano Salerno"
+                                    "name": "Caetano Salerno",
+                                    "href": "https://www.caetanosalerno.com.br/"
                                 }
                             ]
                         },
@@ -277,13 +288,15 @@
                             "role": "Art Direction",
                             "names": [
                                 {
-                                    "name": "Giulia Barbero"
+                                    "name": "Giulia Barbero",
+                                    "href": "https://www.giuliabarbero.com/"
                                 },
                                 {
                                     "name": "Amanda Obeid"
                                 },
                                 {
-                                    "name": "Miguel Pixies"
+                                    "name": "Miguel Pixies",
+                                    "href": "https://www.instagram.com/miguel_pixies/"
                                 }
                             ]
                         },
@@ -308,7 +321,8 @@
                             "role": "Post-production",
                             "names": [
                                 {
-                                    "name": "Squad FX"
+                                    "name": "Squad FX",
+                                    "href": "https://www.squadfx.com.br/"
                                 }
                             ]
                         },
@@ -326,7 +340,6 @@
                     ]
                 },
                 {
-                    "title": "Fonts",
                     "credits": [
                         {
                             "role": "Primary typeface",

@@ -6,11 +6,11 @@
     grid-template-columns: repeat(4, 1fr)
     align-items: start
     gap: $gap
-    // o espaço até a lista vem do título Index
-    padding: $gap $gap 0
+    // os espaços acima e abaixo vêm dos títulos Selected e Index
+    padding: 0 $gap
 
 .featured__item
-    > a:first-child
+    > :first-child
         width: 100%
 
     .media__frame
@@ -19,24 +19,29 @@
         img, video
             transition: scale 0.8s cubic-bezier(0.16, 1, 0.3, 1)
 
-// Duas colunas, com a mesma altura dos vizinhos; no celular volta à proporção do JSON
-@media screen and (min-width: 728px)
-    .featured__item--wide
-        grid-column: span 2
-        align-self: stretch
+// Duas colunas, com a mesma altura dos vizinhos
+.featured__item--wide
+    grid-column: span 2
+    align-self: stretch
 
-        > :first-child
-            position: relative
-            flex: 1
+    > :first-child
+        position: relative
+        flex: 1
+        // altura própria, para quando não há vizinho na linha; com vizinho, estica até a dele
+        aspect-ratio: 14 / 9
 
-        .media__frame
-            position: absolute
-            inset: 0
-            width: 100%
-            height: 100%
+    .media__frame
+        position: absolute
+        inset: 0
+        width: 100%
+        height: 100%
 
 .featured__label
-    padding: $gap
+    // a altura das linhas do Index; sem a sobra da linha, o texto fica no centro exato
+    @include text-trim
+    align-content: center
+    height: $row-height
+    padding: 0 $gap
     background-color: $surface-home
     color: $disabled-link
 
@@ -47,8 +52,9 @@ a.featured__label
 // A moldura corta a imagem ampliada, que nunca sai do espaço dela.
 .featured__item:has(a:hover, a:focus-visible)
     .featured__label
-        background-color: $highlight
-        font-weight: 700
+        background-color: $link
+        color: $link-text
+        text-decoration: none
 
     .media__frame img, .media__frame video
         scale: 1.15
@@ -73,7 +79,7 @@ a.featured__label
     grid-template-columns: repeat(4, 1fr)
     align-items: center
     gap: $gap
-    min-height: 34px
+    min-height: $row-height
     padding: 6px $gap
     color: $disabled-link
 
@@ -84,16 +90,30 @@ a.featured__label
     grid-column: span 2
     color: $text-soft
 
+// Tipos do projeto: o espaço separa um do outro, sem sinal, e nenhum quebra no meio.
+// No celular eles não aparecem
+@media screen and (min-width: 728px)
+    .project__table--type .project__meta
+        display: flex
+        flex-wrap: wrap
+        column-gap: 1.5rem
+
+.project__tag
+    white-space: nowrap
+
 a.project__row
     .project__year, .project__name
         @include link
 
-    .project__meta
-        color: $link
+    &:visited .project__year, &:visited .project__name
+        color: $link-visited
 
     &:hover, &:focus-visible, &[aria-expanded="true"]
+        background-color: $link
+
         .project__year, .project__name, .project__meta
-            font-weight: 700
+            color: $link-text
+            text-decoration: none
 
 // Com mouse, os tipos só aparecem na linha apontada
 @media (hover: hover)
@@ -106,7 +126,7 @@ a.project__row
     padding: $gap
 
 .slideshow__stage
-    height: calc(80vh / var(--zoom, 1))
+    height: 80vh
     background-color: $surface
 
     img, video
@@ -150,15 +170,23 @@ a.project__row
     flex-direction: column
     gap: 24px
 
-.extra__cases
-    padding-top: 200px
+// Selected e Index: o mesmo espaço antes e depois do título
+.selected, .extra__cases
+    padding-top: $section
+    // o atalho dos números para embaixo da barra fixa
+    scroll-margin-top: $nav-height
 
     .display__title
-        padding: 0 $gap 40px
+        padding: 0 $gap 1.75rem
+
+// a última linha da lista não encosta no fim da página
+.extra__cases
+    padding-bottom: $block
 
 @media screen and (max-width: 727px)
+    // duas colunas, para o mosaico não alongar a rolagem
     .featured
-        grid-template-columns: 1fr
+        grid-template-columns: repeat(2, minmax(0, 1fr))
 
     .project__row
         grid-template-columns: 4rem 1fr
@@ -179,5 +207,5 @@ a.project__row
     .project__info__text, .project__info__credits
         grid-column: auto
 
-    .extra__cases
+    .selected, .extra__cases
         padding-top: $section

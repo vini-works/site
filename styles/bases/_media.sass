@@ -24,11 +24,38 @@
     img, video
         height: auto
 
+// Imagem sem fundo: inteira, no centro, sobre a cor do tema e com o mesmo respiro em toda parte (home, abertura e galerias).
+// O seletor repetido vence o tamanho que cada bloco dá às suas imagens
+.media__cutout.media__cutout
+    display: flex
+    align-items: center
+    justify-content: center
+    // sem isto, a imagem alta estica o bloco além da proporção dele
+    min-height: 0
+
+    img, video
+        width: 75%
+        height: 65.5%
+        object-fit: contain
+
+// O fundo acompanha cada linha da legenda, em degraus, a $gap das letras em todos os lados
 .media__caption
-    padding: $gap
-    background-color: $surface
+    // reserva o que o fundo avança acima da primeira linha e abaixo da última
+    padding: 6px $gap 5px
     color: $text-strong
     font-size: 14px
+    line-height: 18.9px
 
     p
-        @include text-trim
+        display: inline
+        // com a sobra da fonte acima das maiúsculas (2px) e abaixo da base (3px), dá 10px
+        padding: 8px 0 7px
+        background-color: $surface
+        // os lados vêm da sombra, que não ocupa espaço e não muda as quebras do texto
+        box-shadow: $gap 0 $surface, (-$gap) 0 $surface
+        -webkit-box-decoration-break: clone
+        box-decoration-break: clone
+
+    // o texto fica acima do fundo da linha seguinte, que avança sobre a anterior
+    span
+        position: relative

@@ -1,0 +1,139 @@
+{
+    "title": "Sometimes V+V Work",
+    "project": "Sometimes V+V Work",
+    "hero": {
+        "src": "/images/sometimesvvwork/portraitstudio.avif",
+        "alt": "Portrait of the V+V duo outdoors, one leaning on the other’s shoulder",
+        "position": "50% 22%"
+    },
+    "blocks": [
+        {
+            "type": "text",
+            "label": "Project brief",
+            "paragraphs": [
+                "Sometimes V+V work. For those closest to them, V+V is the name of the duo formed by Vinícius Queiróz and Vitor Pêgo. Together, they develop a wide range of materials and repertoires centered on design. Their practice is guided by acidic undertones, countercultural influences, and experimental approaches that shape the direction of the project."
+            ]
+        },
+        {
+            "type": "figure",
+            "src": "/images/sometimesvvwork/Slide_16_9_3.avif",
+            "alt": "Slide with pink Arial Narrow text in Portuguese introducing the duo, over a photo of a silver figure on gravel",
+            "ratio": "16 / 9",
+            "caption": "The duo introduces itself, in Portuguese."
+        },
+        {
+            "type": "text",
+            "label": "Building Takes Time",
+            "id": "method",
+            "paragraphs": [
+                "Their working method resembles a form of physical construction translated into the digital realm. To raise a structure, one needs beams, bricks, and concrete; likewise, it is essential to allow time to act, enabling ideas to ferment and mature."
+            ]
+        },
+        {
+            "type": "gallery",
+            "rows": [
+                [
+                    {
+                        "src": "/images/sometimesvvwork/logovv37.avif",
+                        "alt": "Two black slab-serif letters V stacked between vertical beams",
+                        "ratio": "1 / 1"
+                    },
+                    {
+                        "src": "/images/sometimesvvwork/logovv87.avif",
+                        "alt": "V+V logo in light blue on brown",
+                        "ratio": "1 / 1"
+                    },
+                    {
+                        "src": "/images/sometimesvvwork/rotating-mark.mp4",
+                        "alt": "Animation of a rotating V+V mark built from blue pixels",
+                        "ratio": "1 / 1"
+                    }
+                ]
+            ]
+        },
+        {
+            "type": "text",
+            "label": "Sometimes We Work, Sometimes We Don’t",
+            "id": "motto",
+            "paragraphs": [
+                "V+V emerged from a shared need to express themselves more freely within commercial projects, free from direct client interference. Guided by the motto “Sometimes We Work, Sometimes We Don’t,” they conduct their projects across extended intervals of activity and pause.",
+                "Take your chances."
+            ]
+        },
+        {
+            "type": "gallery",
+            "rows": [
+                [
+                    {
+                        "src": "/images/sometimesvvwork/Slide_16_9_5.avif",
+                        "alt": "Slide with pink and green text in Portuguese about the duo’s artistic approach, over a photo of a street",
+                        "ratio": "16 / 9"
+                    }
+                ],
+                [
+                    {
+                        "src": "/images/sometimesvvwork/site.png",
+                        "alt": "The V+V website in a browser, with a candle surrounded by flowers on a gray page",
+                        "ratio": "3452 / 2206",
+                        "caption": "The website, sometimes-vv-work.online."
+                    }
+                ]
+            ]
+        },
+        {
+            "type": "colophon",
+            "label": "Colophon",
+            "id": "colophon",
+            "groups": [
+                {
+                    "credits": [
+                        {
+                            "role": "Studio",
+                            "names": [
+                                {
+                                    "name": "Sometimes V+V Work",
+                                    "href": "https://www.instagram.com/vvvvworkvvvv/"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Design",
+                            "names": [
+                                {
+                                    "name": "Vinícius Queiróz",
+                                    "href": "/"
+                                },
+                                {
+                                    "name": "Vitor Pêgo",
+                                    "href": "https://www.behance.net/vitorpego"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Coding",
+                            "names": [
+                                {
+                                    "name": "Vinícius Queiróz",
+                                    "href": "/"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "credits": [
+                        {
+                            "role": "Typeface",
+                            "names": [
+                                {
+                                    "name": "Arial Narrow by Robin Nicholas and Patricia Saunders",
+                                    "href": "https://learn.microsoft.com/typography/font-list/arial-narrow"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

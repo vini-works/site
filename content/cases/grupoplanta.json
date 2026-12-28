@@ -1,0 +1,62 @@
+{
+    "title": "GrupoPlanta",
+    "project": "GrupoPlanta",
+    "hero": {
+        "src": "/images/GrupoPlanta/parmesan.avif",
+        "alt": "Plant-based parmesan, grated and sliced, on a green plate and a wooden board",
+        "position": "50% 30%"
+    },
+    "blocks": [
+        {
+            "type": "text",
+            "label": "Project brief",
+            "paragraphs": [
+                "GrupoPlanta is a group specialized in the 100% plant-based food industry. The project covers its visual identity and website."
+            ]
+        },
+        {
+            "type": "text",
+            "label": "Colors with a Name",
+            "id": "colors",
+            "paragraphs": [
+                "Each color in the palette takes its name from food or from the land it grows on: avocado, falafel, tofu, tahini, cheese, olive tree, soil and horizon."
+            ]
+        },
+        {
+            "type": "figure",
+            "src": "/images/GrupoPlanta/color-names.mp4",
+            "alt": "Animation of the GrupoPlanta palette, showing each color with its name",
+            "ratio": "4 / 5",
+            "caption": "The brand palette and the name of each color, in Portuguese."
+        },
+        {
+            "type": "colophon",
+            "label": "Colophon",
+            "id": "colophon",
+            "groups": [
+                {
+                    "credits": [
+                        {
+                            "role": "Studio",
+                            "names": [
+                                {
+                                    "name": "Gole",
+                                    "href": "https://www.estudiogole.com/"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Design",
+                            "names": [
+                                {
+                                    "name": "Vinícius Queiróz",
+                                    "href": "/"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

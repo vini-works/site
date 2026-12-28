@@ -1,10 +1,5 @@
 {
-    "├── Proudly": [
-        {
-            "proudly": "LGBTQIA+",
-            "flag": true
-        }
-    ],
+    "intro": "<img src=\"/images/me.jpg\" alt=\"Vinícius Queiróz\">Product designer with multidisciplinary work across interfaces, editorial systems and signage, plus an independent practice as 1/2 of <a href=\"https://www.instagram.com/vvvvworkvvvv/\">@vvvvworkvvvv</a>. Based in Cuiabá, Brazil, open to full-time roles and available on <a href=\"https://www.linkedin.com/in/vviniciusqueiroz/\">LinkedIn</a> for inquiries.",
 
     "├── Experience": [
         {
@@ -37,6 +32,14 @@
         }
     ],
 
+    "├── Independent practice": [
+        {
+            "position": "1/2 of the practice",
+            "company": "@vvvvworkvvvv",
+            "url": "https://www.instagram.com/vvvvworkvvvv/"
+        }
+    ],
+
     "├── Education": [
         {
             "period": "December 2026",
@@ -61,6 +64,13 @@
             "course": "Building an immersive creative website from scratch without frameworks",
             "school": "Awwwards Academy",
             "url": "https://www.awwwards.com/academy/"
+        }
+    ],
+
+    "├── Proudly": [
+        {
+            "proudly": "LGBTQIA+",
+            "flag": true
         }
     ]
 }

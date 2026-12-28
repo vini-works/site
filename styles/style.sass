@@ -16,11 +16,15 @@
   list-style: none
   border: 0
 
+html
+  --site-edge: 0px
+
+  @media screen and (min-width: $wide)
+    --site-edge: calc(50% - #{$site-width * 0.5})
+
 body
   position: relative
-  // escala definida em zoom.js
-  zoom: var(--zoom, 1)
-  // a mesma conta da barra fixa, para as bordas coincidirem em qualquer zoom
+  // a mesma conta da barra fixa, para as bordas coincidirem
   margin: 0 $site-edge
   background-color: $primary-color
   color: $text-color
@@ -29,11 +33,14 @@ body
   line-height: 1.35
   letter-spacing: -0.02em
   overflow-y: scroll
-  min-height: calc(100vh / var(--zoom, 1))
+  min-height: 100vh
+  // nada no site é selecionável, fora o e-mail; o Safari só entende com o prefixo
+  -webkit-user-select: none
+  user-select: none
 
-  // bordas só quando sobra espaço nas laterais (data-framed vem de zoom.js, que conhece a escala);
+  // bordas só quando o site não ocupa a janela toda, 1px de cada lado;
   // ficam por fora e não empurram o conteúdo
-  [data-framed] &
+  @media screen and (min-width: $wide)
     &::before, &::after
       content: ""
       position: absolute
@@ -47,6 +54,12 @@ body
 
     &::after
       left: 100%
+
+a[href^="mailto:"]
+  -webkit-user-select: text
+  user-select: text
+  // sem isto, arrastar carrega o link em vez de selecionar o texto
+  -webkit-user-drag: none
 
 @font-face
   font-family: 'basier_square_monoregular'

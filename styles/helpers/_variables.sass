@@ -2,16 +2,20 @@
 $primary-color: var(--background)
 $bar: var(--bar)
 $bar-text: var(--bar-text)
-$banner: var(--banner)
-$banner-text: var(--banner-text)
+$veil: var(--veil)
+// só no meu nome
+$own-name: var(--own-name)
+$own-name-text: var(--own-name-text)
 $text-color: var(--text)
 $text-strong: var(--text-strong)
 $text-medium: var(--text-medium)
 $text-soft: var(--text-soft)
 $link: var(--link)
+$link-visited: var(--link-visited)
+// texto sobre um fundo na cor do link
+$link-text: var(--link-text)
 $disabled-link: var(--disabled)
 $border-color: var(--border)
-$own-name: var(--name)
 $surface: var(--surface)
 $surface-home: var(--surface-home)
 $selection: var(--selection)
@@ -20,8 +24,7 @@ $highlight: var(--highlight)
 // Cores iguais nos dois temas
 $ink: #000000
 $paper: #ffffff
-$banner-highlight: #404040
-$positive: #00ff00
+$positive: #ff0000
 $negative: #0000ff
 
 // Fontes
@@ -32,15 +35,23 @@ $font-mono: 'basier_square_monoregular', monospace
 // Espaçamentos
 $gap: 10px
 $gutter: 20px
-$section: 140px
+// 140px; em rem, acompanha o tamanho de letra escolhido no navegador
+$section: 8.75rem
+// 96px
+$title-size: 6rem
 $block: 64px
 // coluna central dos cases: as duas colunas do meio da grade, de linha a linha
 $column: calc(50% + 15px)
 $site-width: 1660px
+// janela em que os números dos títulos cabem na margem no tamanho cheio ($title-size), com folga;
+// abaixo dela, o site ocupa a largura toda
+$wide: 1864px
 // distância entre a borda da janela e o site, para os elementos fixos
-$site-edge: max(0px, 50% - #{$site-width * 0.5})
+$site-edge: var(--site-edge)
 $nav-height: 31.6px
 $nav-height-mobile: 28.9px
+// linhas do Index e etiquetas dos destaques
+$row-height: 40px
 
 // Usado pelos partials antigos (_carousel, _loader)
 $secondary-color: #e8e8e8
@@ -52,10 +63,16 @@ $divider: 1px solid $border-color
 @mixin text-trim
     text-box: trim-both cap alphabetic
 
-@mixin link
-    color: $link
+@mixin link($color: $link, $over: $link-text, $visited: $link-visited)
+    color: $color
     text-decoration: underline
     text-underline-position: from-font
 
+    &:visited
+        color: $visited
+
+    // apontado, inverte: a cor do link vai para o fundo
     &:hover, &:focus-visible
-        font-weight: 700
+        background-color: $color
+        color: $over
+        text-decoration: none

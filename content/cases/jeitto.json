@@ -1,0 +1,259 @@
+{
+    "title": "Jeitto",
+    "project": "Jeitto",
+    "hero": {
+        "src": "/images/jeitto/opening-crown.avif",
+        "cutout": true,
+        "alt": "Jeitto app opening screen on a phone, with a smiling man under a hand-drawn yellow crown"
+    },
+    "blocks": [
+        {
+            "type": "text",
+            "label": "Project brief",
+            "paragraphs": [
+                "Jeitto approached us to define a unified visual direction for its app, rethinking the design system to strengthen the brand’s identity, improve its perceived value, and ensure consistency across every touchpoint of the digital experience."
+            ]
+        },
+        {
+            "type": "contents",
+            "label": "The big picture"
+        },
+        {
+            "type": "stats",
+            "label": "The Outcomes",
+            "id": "outcomes",
+            "items": [
+                {
+                    "value": "16",
+                    "unit": "M+",
+                    "text": "Customers impacted by the design system as of 2026."
+                },
+                {
+                    "value": "18",
+                    "text": "Team members working together to launch the project."
+                },
+                {
+                    "value": "700",
+                    "unit": "+",
+                    "text": "Components and variants in the design system."
+                }
+            ]
+        },
+        {
+            "type": "text",
+            "label": "Finding Clarity in User Needs and Business Goals",
+            "id": "discovery",
+            "paragraphs": [
+                "A deep dive into the Jeitto ecosystem provided a broader understanding of its business, product, market context, and, above all, the people who use it. The research began with an exploration of the financial services landscape, competitor analysis, and benchmarking to understand Jeitto’s positioning and identify relevant industry references.",
+                "The investigation then focused on the existing app experience, examining how the product works in practice, its core dynamics, and key user touchpoints. This perspective was further complemented by conversations with strategic stakeholders and interviews with each B.O. at Jeitto, uncovering business challenges, perspectives, and needs across different verticals.",
+                "Finally, user interviews explored pain points, needs, and aspirations, revealing opportunities to improve and evolve the Jeitto app."
+            ]
+        },
+        {
+            "type": "figure",
+            "src": "/images/jeitto/discovery.avif",
+            "alt": "Cover of the discovery presentation, with the line “Dar um jeitto é pra hoje.” over a photo of two people at a table with a lace cloth",
+            "ratio": "724 / 472",
+            "cutout": true,
+            "caption": "The discovery presentation, in Portuguese."
+        },
+        {
+            "type": "text",
+            "label": "Designing for Clarity, Consistency and Scale",
+            "id": "design",
+            "paragraphs": [
+                "Building on the insights gathered during Discovery, we redesigned the product’s key interfaces to reflect the brand’s new visual language and deliver a more cohesive experience."
+            ]
+        },
+        {
+            "type": "gallery",
+            "rows": [
+                [
+                    {
+                        "src": "/images/jeitto/celebration.avif",
+                        "alt": "Orange app screen with a hand-drawn paper plane, telling the user their proposal is being reviewed",
+                        "ratio": "3 / 4",
+                        "cutout": true,
+                        "caption": "Research revealed that every achievement deserves to be celebrated. Building on this insight, we designed dedicated screens that bring together messaging, branding, and illustration to celebrate each milestone."
+                    },
+                    {
+                        "src": "/images/jeitto/text-scaling.avif",
+                        "alt": "The same loan card at two text sizes, with an arrow from the smaller to the larger one",
+                        "ratio": "3 / 2",
+                        "cutout": true,
+                        "caption": "We found that many users relied on font sizes larger than those typically supported by system-level settings, highlighting the need for greater flexibility in text scaling."
+                    }
+                ],
+                [
+                    {
+                        "src": "/images/jeitto/opening-portrait.avif",
+                        "alt": "Opening screen with a bearded man in a cap and glasses on flat orange, with black hand-drawn strokes",
+                        "ratio": "3 / 4",
+                        "cutout": true
+                    },
+                    {
+                        "src": "/images/jeitto/opening-crown.avif",
+                        "alt": "Opening screen with a smiling man in an orange shirt against a blue sky, under a hand-drawn yellow crown",
+                        "ratio": "3 / 4",
+                        "cutout": true
+                    },
+                    {
+                        "src": "/images/jeitto/opening-coffee.avif",
+                        "alt": "Opening screen with a woman in red glasses drinking coffee and writing at a table",
+                        "ratio": "3 / 4",
+                        "cutout": true
+                    }
+                ]
+            ]
+        },
+        {
+            "type": "colophon",
+            "label": "Colophon",
+            "id": "colophon",
+            "groups": [
+                {
+                    "credits": [
+                        {
+                            "role": "Studio",
+                            "names": [
+                                {
+                                    "name": "Meiuca",
+                                    "href": "https://meiuca.design/"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Chief Designer Officer",
+                            "names": [
+                                {
+                                    "name": "Verena Pessim"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Design System Specialist",
+                            "names": [
+                                {
+                                    "name": "Gabriela Nonnemancher"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Head of Brand",
+                            "names": [
+                                {
+                                    "name": "Rodrigo César"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Design & Research",
+                            "names": [
+                                {
+                                    "name": "William Gomes"
+                                },
+                                {
+                                    "name": "Vinícius Queiróz",
+                                    "href": "/"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Illustration",
+                            "names": [
+                                {
+                                    "name": "Tamilis Oliveira"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Motion Design",
+                            "names": [
+                                {
+                                    "name": "Igor Feitoza"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "credits": [
+                        {
+                            "role": "Client",
+                            "names": [
+                                {
+                                    "name": "Jeitto"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Design Manager",
+                            "names": [
+                                {
+                                    "name": "Eduardo Morrell"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Marketing Manager",
+                            "names": [
+                                {
+                                    "name": "Guilherme Reggiani"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Group Product Manager",
+                            "names": [
+                                {
+                                    "name": "Caio Sabra"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "Product Designer",
+                            "names": [
+                                {
+                                    "name": "Adriana Sampaio"
+                                },
+                                {
+                                    "name": "Bruna Schwendler"
+                                },
+                                {
+                                    "name": "Elizabeth Eguti"
+                                },
+                                {
+                                    "name": "Marcelle Aleixo"
+                                },
+                                {
+                                    "name": "Pollyana Cunha"
+                                }
+                            ]
+                        },
+                        {
+                            "role": "UX Writer",
+                            "names": [
+                                {
+                                    "name": "Sheron Santana"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "credits": [
+                        {
+                            "role": "Type family",
+                            "names": [
+                                {
+                                    "name": "Nunito Sans by Vernon Adams",
+                                    "href": "https://fonts.google.com/specimen/Nunito+Sans"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

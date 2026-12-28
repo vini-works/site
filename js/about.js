@@ -1,5 +1,3 @@
-import { setAccordion } from './accordion.js';
-
 // Cargo e período escritos como um objeto JSON, com as chaves em linhas próprias.
 // Como itens de um array, os objetos são separados por vírgula; o último fica sem.
 // A sintaxe é decorativa: leitores de tela ouvem só os valores.
@@ -31,13 +29,40 @@ function createCode(entries, isLastItem) {
     return code;
 }
 
-function renderSections(personalData, content) {
+// A foto do texto vira um botão: um clique amplia, outro desfaz.
+// O texto em volta se rearranja sozinho enquanto a largura muda
+function setPhotoOpen(button, isOpen) {
+    button.classList.toggle('is__open', isOpen);
+    button.setAttribute('aria-label', `${isOpen ? 'Reduce' : 'Enlarge'} photo: ${button.firstElementChild.alt}`);
+}
+
+function createPhotoButton(photo) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.classList.add('about__photo');
+    photo.replaceWith(button);
+    button.appendChild(photo);
+
+    setPhotoOpen(button, false);
+    button.addEventListener('click', () => setPhotoOpen(button, !button.classList.contains('is__open')));
+}
+
+function renderSections({ intro, ...personalData }, content) {
+    // apresentação em texto corrido, antes das listas; aceita <a> e <img>
+    if (intro) {
+        const text = document.createElement('p');
+        text.classList.add('about__intro');
+        text.innerHTML = intro;
+        text.querySelectorAll('img').forEach(createPhotoButton);
+        content.appendChild(text);
+    }
+
     Object.entries(personalData).forEach(([sectionKey, items]) => {
         const section = document.createElement('div');
         section.classList.add('about__section');
 
         const title = document.createElement('h2');
-        title.classList.add('label');
+        title.classList.add('label', 'about__title');
         title.textContent = sectionKey.replace('├── ', '');
         section.appendChild(title);
 
@@ -59,8 +84,9 @@ function renderSections(personalData, content) {
                 return;
             }
 
-            // ordem no JSON: período, cargo/curso, empresa/escola
-            const [period, role, [, place]] = Object.entries(item);
+            // ordem no JSON: período (opcional), cargo/curso, empresa/escola
+            const details = Object.entries(item);
+            const [, place] = details.pop();
             const row = document.createElement('div');
             row.classList.add('about__row');
 
@@ -74,7 +100,7 @@ function renderSections(personalData, content) {
                 company.textContent = place;
             }
 
-            row.append(company, createCode([role, period], isLastItem));
+            row.append(company, createCode(details.reverse(), isLastItem));
             section.appendChild(row);
         });
 
@@ -82,37 +108,74 @@ function renderSections(personalData, content) {
     });
 }
 
-// O painel é igual em todas as páginas: criado aqui, logo antes do conteúdo
-function createPanel() {
-    const panel = document.createElement('section');
-    panel.classList.add('accordion', 'about');
-    panel.id = 'about';
-    panel.inert = true;
-    panel.innerHTML = `
-        <div class="accordion__inner">
-            <div class="about__content">
-                <img class="about__photo" src="/images/me.jpg" alt="Vinícius Queiróz" />
-            </div>
-        </div>`;
-    document.querySelector('main').before(panel);
-    return panel;
+// A gaveta é igual em todas as páginas: criada aqui, logo antes do conteúdo
+function createDrawer() {
+    const drawer = document.createElement('aside');
+    drawer.classList.add('about');
+    drawer.id = 'about';
+    drawer.inert = true;
+    drawer.setAttribute('aria-label', 'About');
+    drawer.innerHTML = `
+        <div class="about__content"></div>`;
+
+    // escurece a página atrás; clicar nele fecha a gaveta
+    const backdrop = document.createElement('div');
+    backdrop.classList.add('about__backdrop');
+
+    document.querySelector('main').before(drawer, backdrop);
+    return { drawer, backdrop };
 }
 
 export async function initAbout() {
     const toggle = document.querySelector('.about__toggle');
-    const panel = createPanel();
+    const { drawer, backdrop } = createDrawer();
+
+    // a posição da página não muda; aberta, a gaveta é a única parte dela que rola
+    function setOpen(isOpen) {
+        drawer.classList.toggle('is__open', isOpen);
+        drawer.inert = !isOpen;
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.textContent = isOpen ? 'Close' : 'About';
+        document.querySelectorAll('main, .title__index').forEach((page) => { page.inert = isOpen; });
+        if (isOpen) drawer.scrollTop = 0;
+
+        // a gaveta sempre abre com a foto pequena
+        const photo = drawer.querySelector('.about__photo.is__open');
+        if (photo) setPhotoOpen(photo, false);
+    }
 
     toggle.addEventListener('click', (e) => {
         e.preventDefault();
-        // aberto e à vista, fecha; fechado ou fora da tela, abre. Nos dois casos, no topo da página
-        const navBottom = document.querySelector('.site__nav').getBoundingClientRect().bottom;
-        const isInView = panel.classList.contains('is__open') && panel.getBoundingClientRect().bottom > navBottom;
-        setAccordion(toggle, panel, !isInView);
-        if (window.scrollY > 0) window.scrollTo(0, 0);
+        setOpen(!drawer.classList.contains('is__open'));
     });
 
-    if (location.hash === '#about') setAccordion(toggle, panel, true);
+    backdrop.addEventListener('click', () => setOpen(false));
+
+    window.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || !drawer.classList.contains('is__open')) return;
+
+        // com a foto ampliada, o primeiro Esc só a reduz
+        const photo = drawer.querySelector('.about__photo.is__open');
+        if (photo) {
+            setPhotoOpen(photo, false);
+            return;
+        }
+
+        setOpen(false);
+        toggle.focus();
+    });
+
+    if (location.hash === '#about') setOpen(true);
 
     const personalData = await fetch('/content/personalData.json').then(r => r.json());
-    renderSections(personalData, panel.querySelector('.about__content'));
+    renderSections(personalData, drawer.querySelector('.about__content'));
 }
+
+// O e-mail é o único texto selecionável: arrastar sobre ele seleciona, sem abrir o app de e-mail ao soltar
+let pressX = 0;
+document.addEventListener('mousedown', (e) => { pressX = e.clientX; });
+document.addEventListener('click', (e) => {
+    // detail 0: acionado pelo teclado, sem posição do mouse
+    const dragged = e.detail > 0 && Math.abs(e.clientX - pressX) > 4;
+    if (dragged && e.target.closest('a[href^="mailto:"]')) e.preventDefault();
+});

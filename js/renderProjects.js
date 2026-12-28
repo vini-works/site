@@ -7,10 +7,18 @@ const slugify = (text) => text
 
 const OWN_NAME = 'Vinícius Queiróz';
 
-// Escreve o texto destacando meu nome onde ele aparecer
+// Meu nome é sempre um link de cor própria para a home, como na barra
+export const linkOwnName = (html) =>
+    html.replaceAll(OWN_NAME, `<a class="own__name" href="/">${OWN_NAME}</a>`);
+
+// O mesmo, para texto sem HTML
 const appendName = (el, text) => {
     text.split(OWN_NAME).forEach((part, i) => {
-        if (i > 0) el.appendChild(createText('span', 'own__name', OWN_NAME));
+        if (i > 0) {
+            const link = createText('a', 'own__name', OWN_NAME);
+            link.href = '/';
+            el.appendChild(link);
+        }
         el.append(part);
     });
 };
@@ -19,6 +27,13 @@ const createText = (tag, className, text) => {
     const el = document.createElement(tag);
     el.classList.add(className);
     el.textContent = text;
+    return el;
+};
+
+// Uma etiqueta por tipo, separadas só pelo espaço do CSS; o espaço no texto é para leitores de tela
+const createTags = (types) => {
+    const el = createText('span', 'project__meta', '');
+    types.split(', ').forEach((type) => el.append(createText('span', 'project__tag', type), ' '));
     return el;
 };
 
@@ -42,8 +57,9 @@ export function renderProjects(data, container, { meta = 'client', current = nul
         row.classList.add('project__row');
         row.appendChild(createText('span', 'project__year', project.year));
         row.appendChild(createText('span', 'project__name', project.project));
-        row.appendChild(createText('span', 'project__meta',
-            meta === 'type' ? project.type.split(', ').join(' • ') : project.client));
+        row.appendChild(meta === 'type'
+            ? createTags(project.type)
+            : createText('span', 'project__meta', project.client));
         item.appendChild(row);
 
         if (hasPage) row.href = project.href;
@@ -70,6 +86,9 @@ export function renderProjects(data, container, { meta = 'client', current = nul
     });
     openFromHash(location.hash);
 }
+
+// caminhos a partir da raiz, para funcionar também nas páginas de case
+const fromRoot = (src) => /^(https?:)?\//.test(src) ? src : `/${src}`;
 
 function createPanel(project, row, id) {
     const panel = document.createElement('div');
@@ -98,8 +117,7 @@ function createPanel(project, row, id) {
 }
 
 function createSlideshow({ project, images }) {
-    // caminhos a partir da raiz, para funcionar também nas páginas de case
-    const sources = images.map(src => /^(https?:)?\//.test(src) ? src : `/${src}`);
+    const sources = images.map(fromRoot);
     const total = sources.length;
     let index = 0;
 
@@ -151,8 +169,7 @@ function createInfo(info) {
     topics.filter(({ content }) => content?.trim()).forEach(({ topic, content }) => {
         if (topic) description.appendChild(createText('p', 'label', topic));
         const p = document.createElement('p');
-        p.innerHTML = content.trim().replace(/\n/g, '<br>')
-            .replaceAll(OWN_NAME, `<span class="own__name">${OWN_NAME}</span>`);
+        p.innerHTML = linkOwnName(content.trim().replace(/\n/g, '<br>'));
         description.appendChild(p);
     });
     wrapper.appendChild(description);
@@ -171,7 +188,7 @@ function createInfo(info) {
     return wrapper;
 }
 
-export function createCredit(role, names) {
+export function createCredit(role, names, separator = ', ') {
     const credit = document.createElement('div');
     credit.classList.add('credit');
     const title = createText('p', 'credit__role', '');
@@ -181,7 +198,7 @@ export function createCredit(role, names) {
     const list = document.createElement('p');
     list.classList.add('credit__names');
     names.forEach(({ name, href }, i) => {
-        if (i > 0) list.append(', ');
+        if (i > 0) list.append(separator);
         if (!href) {
             appendName(list, name);
             return;

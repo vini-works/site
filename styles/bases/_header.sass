@@ -18,30 +18,33 @@
     // minmax(0): o e-mail não pode alargar a coluna dele e tirar as outras da grade
     grid-template-columns: repeat(3, minmax(0, 1fr))
     gap: $gap
-    // largura e limite separados: min() dentro de calc() faz o Safari aplicar o zoom duas vezes
     width: calc(75% + 2.5px)
-    max-width: $site-width * 0.75 + 2.5px
     padding: 5px $gap
     background-color: $bar
     color: $bar-text
     white-space: nowrap
     // em janelas estreitas o e-mail encolhe para caber na coluna; a altura não muda
-    font-size: min(16px, 2vw / var(--zoom, 1))
+    font-size: min(16px, 2vw)
     line-height: $nav-height - 10px
 
     a
-        justify-self: start
-        text-decoration: underline
-        text-underline-position: from-font
+        // cada link preenche a sua coluna, para o fundo do hover ocupar o bloco inteiro;
+        // a margem negativa cobre o respiro da barra
+        margin: -5px 0 -5px (-$gap)
+        padding: 5px $gap
+        @include link
 
-        &:hover, &:focus-visible
-            font-weight: 700
+        &:last-of-type
+            margin-right: -$gap
 
-// Bloco próprio no canto da tela: bolinha cheia no escuro, vazia no claro
+    @media screen and (min-width: $wide)
+        max-width: $site-width * 0.75 + 2.5px
+
+// Bloco próprio no canto da janela, fora da largura máxima do site: bolinha branca no escuro, preta no claro
 .theme__toggle
     position: fixed
     top: 0
-    right: $site-edge
+    right: 0
     display: flex
     align-items: center
     height: $nav-height
@@ -59,132 +62,129 @@
         border-radius: 50%
         background-color: currentColor
 
-[data-theme="light"] .theme__toggle::before
-    background-color: transparent
+// Nos cases, a parte da barra que está sobre a capa tem a cor da página, e a que já passou dela, a sua:
+// a divisa é a borda de baixo da capa (--cover-edge, de renderCase.js) e sobe com a rolagem.
+// Com a gaveta About aberta, a barra fica toda na sua cor, porque as duas formam uma peça só
+body:not(:has(.about.is__open)) .site__header--overlay
+    --cover: linear-gradient(#{$primary-color} var(--cover-edge, 100svh), #{$bar} var(--cover-edge, 100svh))
 
-// Zoom: no meio da borda direita da janela. Cada bloco tem o tamanho do botão de tema
-// e cresce ou diminui junto com ele
-.site__zoom
+    .site__nav
+        background-image: var(--cover)
+
+    // a partir de $wide, o botão fica na margem, fora da imagem, e mantém a cor da barra
+    @media screen and (max-width: #{$wide - 0.02px})
+        .theme__toggle
+            background-image: var(--cover)
+
+// Gaveta que entra pela esquerda, por baixo da barra. Ocupa as duas primeiras
+// colunas do site e termina junto com o bloco do link Close
+.about
     position: fixed
-    top: 50%
-    right: 0
-    z-index: 10
-    display: flex
-    flex-direction: column
-    translate: 0 -50%
+    top: 0
+    right: calc(50% + 5px)
+    bottom: 0
+    left: 0
+    z-index: 9
+    // o conteúdo começa junto com o site; aqui, e não no conteúdo, a porcentagem conta a janela
+    padding-left: $site-edge
+    overflow-y: auto
+    overscroll-behavior: contain
+    // da cor da barra; as linhas ficam só um pouco afastadas desse fundo
+    --border: var(--bar-border)
+    background-color: $bar
+    color: $text-color
+    visibility: hidden
+    translate: -100%
+    transition: translate 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s
 
-    button, output
-        display: flex
-        align-items: center
-        justify-content: center
-        width: 11px + $gap * 2
-        height: $nav-height
-        color: $ink
-        font: inherit
+    &.is__open
+        visibility: visible
+        translate: 0
 
-    button
-        cursor: pointer
+.about__backdrop
+    position: fixed
+    inset: 0
+    z-index: 8
+    background-color: $veil
+    opacity: 0
+    pointer-events: none
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1)
 
-// cores iguais nos dois temas
-.zoom__in
-    background-color: $positive
+    .about.is__open + &
+        opacity: 1
+        pointer-events: auto
 
-    // triângulo desenhado em CSS, do tamanho da bolinha do tema
-    &::before
-        content: ""
-        width: 11px
-        height: 10px
-        background-color: currentColor
-        clip-path: polygon(50% 0, 100% 100%, 0 100%)
+// no body, e não no html: assim a janela continua sendo quem rola, e os números fixos não saem do lugar
+body:has(.about.is__open)
+    overflow: hidden
 
-.site__zoom .zoom__out
-    background-color: $negative
-    color: $paper
+@media (prefers-reduced-motion: reduce)
+    .about, .about__backdrop
+        transition: none
 
-    // quadrado um pouco menor que o triângulo, para os dois terem o mesmo peso
-    &::before
-        content: ""
-        width: 9px
-        height: 9px
-        background-color: currentColor
-
-.site__zoom .zoom__level
-    background-color: $banner-highlight
-    color: $paper
-
-// no último nível de cada lado, só o sinal recua; o bloco segue inteiro
-[data-zoom="2"] .site__zoom .zoom__in
-    color: rgba($ink, 0.3)
-    cursor: default
-
-[data-zoom="-2"] .site__zoom .zoom__out
-    color: rgba($paper, 0.3)
-    cursor: default
-
-// Blocos lado a lado; sem espaço na linha, cada um desce inteiro
-.site__banner
-    display: flex
-    flex-wrap: wrap
-    color: $banner-text
-
-    span
-        padding: 5px $gap
-        background-color: $banner
-
-    .site__banner__highlight
-        background-color: $banner-highlight
-        color: $paper
-
-// As quatro colunas do site: foto, respiro, empresa e função
+// Apresentação e listas, uma embaixo da outra, na largura toda
 .about__content
     display: grid
-    grid-template-columns: repeat(4, minmax(0, 1fr))
-    grid-template-rows: auto auto 1fr
-    gap: $gap
-    // sem respiro embaixo: os destaques já começam com $gap
-    padding: $gap $gap 0
+    grid-template-columns: minmax(0, 1fr)
+    // o mesmo espaço que separa as seções da home
+    gap: $section $gap
+    padding: ($nav-height + $gap) $gap $block
 
-    // nos cases, o painel começa sob a barra e termina antes da imagem de abertura
-    .site__header--overlay ~ .about &
-        padding: ($nav-height + $gap) $gap $gap
+.about__intro
+    font-size: 40px
+    line-height: 1.2
+    letter-spacing: -0.03em
+    text-wrap: pretty
+    // se a foto ficar mais alta que o texto, o bloco cresce junto com ela
+    display: flow-root
 
+    a
+        @include link
+
+// A foto abre o texto como uma capitular, inteira: do topo das maiúsculas da primeira linha
+// até a base da terceira (3.12em de altura). O clique amplia
 .about__photo
-    grid-row: span 3
-    width: 100%
-    // acompanha a rolagem logo abaixo da barra, até o fim das listas
-    position: sticky
-    top: $nav-height + $gap
-    align-self: start
+    float: left
+    width: 2.34em
+    // à direita, o mesmo vão que a entrelinha deixa entre a foto e as letras da linha de baixo
+    margin: 0.24em 0.4em 0 0
+    padding: 0
+    border: 0
+    background: none
+    font: inherit
+    cursor: zoom-in
+    transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1)
 
-.about__section
-    grid-column: 3 / -1
+    img
+        display: block
+        width: 100%
+        height: auto
 
-    // somado ao vão da grade, dá $block entre as duas listas
-    & + &
-        margin-top: $block - $gap
+    @media (prefers-reduced-motion: reduce)
+        transition: none
 
-    // respiro depois do último item, igual ao que separa as listas
-    &:last-child
-        padding-bottom: $block - $gap
+    // da primeira à quinta linha (5.52em de altura): sobra texto para passar por baixo
+    &.is__open
+        // em celulares muito estreitos cresce menos, para multidisciplinary (6.7em) caber ao lado
+        width: min(4.14em, 100% - 7.2em)
+        cursor: zoom-out
 
-    // faixa cinza-escura nos dois temas; ela já separa, então o primeiro item fica sem linha
-    .label
-        padding: 5px
-        background-color: $banner-highlight
-        color: $paper
-
-    .label + .about__row
-        border-top: 0
+// a linha separa o título da lista
+.about__title
+    color: $text-medium
+    padding-bottom: $gap
+    border-bottom: $divider
 
 .about__row
     display: grid
-    // o código precisa de 312px; sem esse espaço (janela menor ou zoom), desce para baixo do nome
+    // o código precisa de 312px; sem esse espaço (janela menor), desce para baixo do nome
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 312px), 1fr))
     align-items: baseline
     gap: 0 $gap
-    padding: 6px 0
-    // linha só entre os itens
-    border-top: $divider
+    padding: $gap 0
+
+    & + &
+        border-top: $divider
 
     // quebra antes da borda da coluna, em linhas de tamanho parecido
     p
@@ -218,9 +218,26 @@
 .about__entry
     padding-left: 2ch
 
+    // nomes das chaves em maiúsculas; os valores ficam como estão no JSON
+    > span:not(.about__value)
+        text-transform: uppercase
+
 // a primeira chave é o cargo ou o curso
 .about__entry:nth-child(2) .about__value
     color: $text-color
+
+// gaveta estreita: tudo em uma coluna
+@media screen and (max-width: 1199px)
+    .about__content
+        row-gap: $block * 1.5
+
+    .about__intro
+        font-size: 28px
+
+// com espaço para o código ao lado do nome, as listas seguem as colunas do site
+@media screen and (min-width: 1340px)
+    .about__row
+        grid-template-columns: 50% minmax(0, 1fr)
 
 @media screen and (max-width: 727px)
     .site__header:not(.site__header--overlay)
@@ -232,28 +249,22 @@
         width: 100%
         max-width: none
         line-height: inherit
-        // encolhe só abaixo de 375px, para tudo caber em uma linha
-        font-size: min(14px, 3.73vw)
+        // encolhe em telas estreitas para tudo caber em uma linha: 62px são os respiros
+        // e a bolinha; os três links somam 22.4 vezes o tamanho da letra
+        font-size: min(14px, (100vw - 62px) / 22.4)
+
+        a:not(.own__name)
+            margin: -5px 0
+            padding: 5px 0
 
     .theme__toggle
         position: static
         height: auto
         margin: -5px (-$gap)
 
-    // no celular, o gesto de pinça já faz isso
-    .site__zoom
-        display: none
+    // a gaveta ocupa a tela inteira
+    .about
+        right: 0
 
     .about__content
-        grid-template-columns: 1fr
-
-        .site__header--overlay ~ .about &
-            padding-top: $nav-height-mobile + $gap
-
-    .about__photo
-        grid-row: auto
-        position: static
-        max-width: 50%
-
-    .about__section
-        grid-column: auto
+        padding-top: $nav-height-mobile + $gap

@@ -28,6 +28,7 @@
 
   window.addEventListener("wheel", (e) => {
     if (/Mobi|Android/i.test(navigator.userAgent)) return;
+    if (document.querySelector(".about.is__open")) return; // a gaveta rola sozinha
     if (e.ctrlKey) return; // zoom do navegador: pinça no trackpad ou Ctrl com a roda
     e.preventDefault();
 
